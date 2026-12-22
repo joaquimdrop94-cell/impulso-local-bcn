@@ -1,0 +1,38 @@
+name: Prospeccion Diaria Barcelona (Impulso Local BCN)
+
+on:
+  schedule:
+    # Todos los dias a las 08:00 UTC (09:00 / 10:00 hora de Barcelona)
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prospeccion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install openpyxl
+
+      - name: Ejecutar prospeccion y actualizar CRM Excel
+        run: |
+          python actualizar_crm.py
+          python generar_auditorias.py
+
+      - name: Guardar nuevos prospectos en el repositorio
+        run: |
+          git config user.name "Impulso Local Bot"
+          git config user.email "bot@impulsolocal.bcn"
+          git add leads_barcelona.json estado_prospeccion.json Impulso_Local_BCN_CRM.xlsx auditorias/ mensajes_whatsapp.md
+          git diff --staged --quiet || git commit -m "Prospeccion diaria automatica BCN"
+          git push

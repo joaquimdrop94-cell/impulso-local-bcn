@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serralleria Ferrer Mengual | Barcelona</title>
+  <style>
+    :root { --bg: #111827; --card: #1F2937; --border: #374151; --accent: #EAB308; --text: #F9FAFB; --muted: #9CA3AF; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    .demo-bar { background: #EAB308; color: #111827; text-align: center; padding: 7px 12px; font-size: 12px; font-weight: 700; }
+    .container { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+    header { text-align: center; padding: 22px 0 28px; }
+    .logo-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+    .tag { display: inline-block; background: #111827; color: var(--accent); padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+    h1 { font-size: 36px; line-height: 1.15; margin-bottom: 12px; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 580px; margin: 0 auto 24px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 14px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 15px; }
+    .btn-primary { background: #16A34A; color: #FFFFFF; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    section { margin-top: 34px; }
+    h2 { font-size: 20px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-3px); }
+    .media-box { border-radius: 12px; overflow: hidden; margin-bottom: 12px; height: 170px; }
+    .studio-photo { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.06) saturate(1.08) brightness(1.02); transition: transform 0.35s ease; }
+    .card:hover .studio-photo { transform: scale(1.04); }
+    .card h3 { font-size: 16px; margin-bottom: 6px; color: var(--accent); }
+    .card p { font-size: 14px; color: var(--muted); }
+    footer { margin-top: 44px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">PROPUESTA PERSONALIZADA · Cerrajería &amp; Seguridad 24h</div>
+  <div class="container">
+    <header>
+      <div class="logo-wrap"><img src="assets/serralleria-ferrer-mengual/logo.svg" alt="Logo Serralleria Ferrer Mengual" style="height:68px;width:auto;max-width:260px;border-radius:14px;object-fit:contain;background:#1F2937;padding:6px 12px;border:1px solid #374151;box-shadow:0 4px 14px rgba(0,0,0,0.06);" /></div>
+      <span class="tag">Eixample Esquerra</span>
+      <h1>Serralleria Ferrer Mengual</h1>
+      <p class="lead">Atención rápida y profesional en el barrio. Pide tu presupuesto directo por WhatsApp.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/34930000000?text=Hola,%20vengo%20de%20vuestra%20web%20y%20quiero%20pedir%20informaci%C3%B3n">Pedir presupuesto por WhatsApp</a>
+        <a class="btn btn-secondary" href="tel:+34930000000">Llamar: 930000000</a>
+      </div>
+    </header>
+    <section>
+      <h2>Nuestros servicios</h2>
+      <div class="grid">
+        <div class="card"><div class="media-box"><img src="assets/serralleria-ferrer-mengual/servicio1.svg" alt="Apertura 24h" class="studio-photo" /></div><h3>Apertura 24h</h3><p>Trabajo rápido, limpio y con garantía en tu barrio.</p></div>
+        <div class="card"><div class="media-box"><img src="assets/serralleria-ferrer-mengual/servicio2.svg" alt="Cambio de Bombines" class="studio-photo" /></div><h3>Cambio de Bombines</h3><p>Te respondemos por WhatsApp el mismo día.</p></div>
+        <div class="card"><div class="media-box"><img src="assets/serralleria-ferrer-mengual/servicio3.svg" alt="Puertas Blindadas" class="studio-photo" /></div><h3>Puertas Blindadas</h3><p>Trato directo con el profesional, sin intermediarios.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Ubicación y horario</h2>
+      <div class="card">
+        <p><strong>Dirección:</strong> Carrer del Consell de Cent 259</p>
+        <p><strong>Horario:</strong> Lunes a Viernes 9:00 - 19:00</p>
+        <p><strong>Teléfono / WhatsApp:</strong> 930000000</p>
+      </div>
+    </section>
+    <footer>© 2026 Serralleria Ferrer Mengual · Barcelona</footer>
+  </div>
+</body>
+</html>

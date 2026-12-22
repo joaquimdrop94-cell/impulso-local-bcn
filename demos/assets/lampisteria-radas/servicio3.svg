@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#E0F2FE"/>
+  <rect x="135" y="30" width="130" height="130" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/><circle cx="200" cy="92" r="28" fill="#E0F2FE" stroke="#0284C7" stroke-width="4"/><path d="M200 76v18l12 8" stroke="#0284C7" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <rect x="16" y="168" width="368" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="28" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">Calderas, Termos y Baños</text>
+</svg>

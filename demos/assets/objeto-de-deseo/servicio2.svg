@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#FFEDD5"/>
+  <rect x="100" y="45" width="200" height="110" rx="12" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="3"/><rect x="120" y="65" width="70" height="70" rx="8" fill="#FDE6D8"/><rect x="205" y="65" width="75" height="30" rx="6" fill="#EA580C"/><rect x="205" y="105" width="75" height="30" rx="6" fill="#FDBA74"/>
+  <rect x="16" y="168" width="368" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="28" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Presupuesto en el Día</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#FFEDD5"/>
+  <path d="M90 140L200 50l110 90v20H90z" fill="#FFEDD5" stroke="#EA580C" stroke-width="4"/><rect x="172" y="105" width="56" height="55" rx="6" fill="#EA580C"/>
+  <rect x="16" y="168" width="368" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="28" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Servicio Principal</text>
+</svg>

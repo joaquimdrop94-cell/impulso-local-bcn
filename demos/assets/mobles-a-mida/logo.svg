@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" width="320" height="72">
+  <rect x="2" y="8" width="56" height="56" rx="16" fill="#EA580C"/>
+  <g transform="translate(6,12)"><path d="M12 24l12-10 12 10v12H27v-8h-6v8h-9V24z" fill="#fff"/></g>
+  <text x="72" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#1C1917">Mobles a mida</text>
+  <text x="72" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#57534E" letter-spacing="1.6">EIXAMPLE ESQUERRA</text>
+</svg>

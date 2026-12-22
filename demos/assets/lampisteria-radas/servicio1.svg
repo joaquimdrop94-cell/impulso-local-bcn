@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#E0F2FE"/>
+  <rect x="90" y="75" width="220" height="16" rx="8" fill="#CBD5E1"/><path d="M180 75V45c0-14 20-14 20 0v12" fill="none" stroke="#0284C7" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="112" r="10" fill="#38BDF8"/>
+  <rect x="16" y="168" width="368" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="28" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">Detección y Reparación de </text>
+</svg>

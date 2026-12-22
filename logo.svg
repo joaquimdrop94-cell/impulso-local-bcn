@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="360" height="96">
+  <!-- Official Isotipo: Cream & Baby Blue Boutique Badge -->
+  <rect x="4" y="8" width="80" height="80" rx="22" fill="#FAF6F0" stroke="#E5DDD0" stroke-width="2"/>
+  <circle cx="44" cy="48" r="24" fill="#BAE6FD"/>
+  <path d="M44 26c-7.5 0-13.5 6-13.5 13.5 0 9.5 13.5 22.5 13.5 22.5s13.5-13 13.5-22.5C57.5 32 51.5 26 44 26z" fill="#1C1917"/>
+  <path d="M44 33l-5.5 6.5h3.5v8h4v-8h3.5L44 33z" fill="#FAF6F0"/>
+  <circle cx="66" cy="24" r="7" fill="#A7F3D0" stroke="#FAF6F0" stroke-width="2.5"/>
+  <!-- Official Typography: Plus Jakarta Sans -->
+  <text x="102" y="45" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="24" font-weight="800" fill="#1C1917" letter-spacing="-0.6">Impulso Local</text>
+  <text x="102" y="69" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#78716C" letter-spacing="2.8">BARCELONA · ESTUDIO</text>
+</svg>

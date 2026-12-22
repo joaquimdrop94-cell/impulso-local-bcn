@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+fichas_clientes/
+cola_prospeccion_wa_email.csv

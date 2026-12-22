@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Imatge | Barcelona</title>
+  <style>
+    :root { --bg: #0b0f19; --card: #131a2a; --accent: #EC4899; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    .demo-bar { background: var(--accent); color: #0b0f19; text-align: center; padding: 7px 12px; font-size: 12px; font-weight: 700; }
+    .container { max-width: 860px; margin: 0 auto; padding: 26px 18px 60px; }
+    header { text-align: center; padding: 22px 0 28px; }
+    .logo-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+    .tag { display: inline-block; background: rgba(255,255,255,0.08); color: var(--accent); padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    h1 { font-size: 36px; line-height: 1.15; margin-bottom: 12px; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 580px; margin: 0 auto 24px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 14px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 15px; }
+    .btn-primary { background: #22c55e; color: #052e16; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid #26324d; }
+    section { margin-top: 34px; }
+    h2 { font-size: 20px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid #26324d; border-radius: 14px; padding: 16px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; color: var(--accent); }
+    .card p { font-size: 14px; color: var(--muted); }
+    footer { margin-top: 44px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid #1e293b; padding-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">PROPUESTA PERSONALIZADA · Impulso Local BCN</div>
+  <div class="container">
+    <header>
+      <div class="logo-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="56" height="56"><rect width="48" height="48" rx="14" fill="#EC4899"/><circle cx="18" cy="18" r="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="30" cy="18" r="4" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M20 22l8 12M28 22l-8 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+      <span class="tag">Sant Antoni</span>
+      <h1>Nova Imatge</h1>
+      <p class="lead">Atención rápida y profesional en el barrio. Pide tu presupuesto directo por WhatsApp.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/3466666666?text=Hola,%20vengo%20de%20vuestra%20web%20y%20quiero%20pedir%20informaci%C3%B3n">Pedir presupuesto por WhatsApp</a>
+        <a class="btn btn-secondary" href="tel:+3466666666">Llamar: 66666666</a>
+      </div>
+    </header>
+    <section>
+      <h2>Nuestros servicios</h2>
+      <div class="grid">
+        <div class="card"><div style="border-radius:10px;overflow:hidden;margin-bottom:10px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="100%" height="150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="220" fill="url(#g)"/><circle cx="340" cy="40" r="70" fill="#EC4899" fill-opacity="0.18"/><circle cx="60" cy="180" r="55" fill="#EC4899" fill-opacity="0.12"/><text x="24" y="185" font-family="sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Servicio Principal</text></svg></div><h3>Servicio Principal</h3><p>Trabajo rápido, limpio y con garantía en tu barrio.</p></div>
+        <div class="card"><div style="border-radius:10px;overflow:hidden;margin-bottom:10px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="100%" height="150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="220" fill="url(#g)"/><circle cx="340" cy="40" r="70" fill="#EC4899" fill-opacity="0.18"/><circle cx="60" cy="180" r="55" fill="#EC4899" fill-opacity="0.12"/><text x="24" y="185" font-family="sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Presupuesto en el Día</text></svg></div><h3>Presupuesto en el Día</h3><p>Te respondemos por WhatsApp el mismo día.</p></div>
+        <div class="card"><div style="border-radius:10px;overflow:hidden;margin-bottom:10px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="100%" height="150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="220" fill="url(#g)"/><circle cx="340" cy="40" r="70" fill="#EC4899" fill-opacity="0.18"/><circle cx="60" cy="180" r="55" fill="#EC4899" fill-opacity="0.12"/><text x="24" y="185" font-family="sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Garantía de Barrio</text></svg></div><h3>Garantía de Barrio</h3><p>Trato directo con el profesional, sin intermediarios.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Ubicación y horario</h2>
+      <div class="card">
+        <p><strong>Dirección:</strong> Barcelona</p>
+        <p><strong>Horario:</strong> Lunes a Viernes 9:00 - 19:00</p>
+        <p><strong>Teléfono / WhatsApp:</strong> 66666666</p>
+      </div>
+    </section>
+    <footer>© 2026 Nova Imatge · Barcelona</footer>
+  </div>
+</body>
+</html>
