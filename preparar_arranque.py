@@ -12,7 +12,7 @@ import app
 
 BASE_DIR = Path(__file__).resolve().parent
 LEADS_JSON = BASE_DIR / "leads_barcelona.json"
-PUBLIC_BASE = "https://joaquimdrop94-cell.github.io/impulso-local-bcn"
+PUBLIC_BASE = "https://impulsolocalbcn.pages.dev"
 
 
 def main() -> None:
