@@ -1,8 +1,9 @@
 # Impulso Local BCN — Marca, Oferta Irresistible y Sistema de Ventas
 
 ## 1. Identidad de la Marca
-- **Nombre de trabajo:** **Impulso Local BCN**
-- **Posicionamiento:** Estudio de visibilidad y clientes locales en Barcelona (sin tecnicismos, enfocado en llamadas, presupuestos por WhatsApp y visitas al local).
+- **Nombre oficial:** **Impulso Local BCN**
+- **Qué somos (Definición):** **Estudio de Diseño Web y Visibilidad Digital para negocios de barrio en Barcelona** (no somos una incubadora ni una agencia fría de marketing; hablamos claro y diseñamos herramientas prácticas para que el cliente te escriba por WhatsApp).
+- **Valor añadido incluido:** **Si el negocio no tiene logo, diseñamos una propuesta de identidad visual sin coste adicional** al activar su web.
 - **Diferencial:** Usas equipo profesional en persona (**iPhone 15 Pro** para foto/vídeo real del negocio + diseño/web rápida + conocimiento real de oficios, reformas y comercio de barrio).
 
 ---

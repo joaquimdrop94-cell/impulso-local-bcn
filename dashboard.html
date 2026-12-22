@@ -469,11 +469,10 @@
     }
 
     function buildPitch(l) {
-      const oferta = l.oferta_recomendada || 'Pack Presencia Express (95 €)';
-      const g = l.estado_web === 'SIN_WEB' ? 'no tenéis web propia ni botón directo a WhatsApp'
+      const g = l.estado_web === 'SIN_WEB' ? 'no tenéis página web'
         : (l.estado_web.startsWith('WEB_ERROR') || l.estado_web === 'WEB_CAIDA') ? 'vuestra web actual da error al abrirla'
-        : 'vuestra ficha de Google Maps se puede potenciar mucho con fotos reales y Reels';
-      return `Hola, soy de Impulso Local BCN (Sants). Vi ${l.nombre} en ${l.barrio || 'Barcelona'} pero ${g}. Te recomiendo nuestro ${oferta}. Si quieres te preparo hoy gratis una vista previa sin compromiso.`;
+        : 'se puede aprovechar mucho mejor vuestra ficha en Google';
+      return `Hola, ¿qué tal? Soy Joaquín, diseñador web aquí en Sants (Impulso Local BCN). Estaba mirando negocios de ${l.barrio || 'Barcelona'} en Google Maps y vi ${l.nombre}, pero noté que ${g}. Como trabajo con locales del barrio, os puedo armar un borrador visual de cómo quedaría vuestra página con botón directo a WhatsApp (y si no tenéis logo, os diseño uno sin coste adicional). Si os gusta la idea, me decís sin compromiso. ¡Un saludo!`;
     }
 
     function focusLead(l) {

@@ -50,10 +50,20 @@ def main() -> None:
         public_demo_url = f"{PUBLIC_BASE}/demos/{slug}.html"
         tel_raw = re.sub(r"\D+", "", l.get("telefono", ""))
         wa_num = tel_raw if tel_raw.startswith("34") else f"34{tel_raw}"
+        estado_web = l.get("estado_web", "SIN_WEB")
+        if estado_web == "SIN_WEB":
+            detalle = "no tenéis página web"
+        elif estado_web.startswith("WEB_ERROR") or estado_web == "WEB_CAIDA":
+            detalle = "vuestra web actual da error al abrirla"
+        else:
+            detalle = "se puede aprovechar mucho mejor vuestra ficha en Google"
+
         msg = (
-            f"Hola, soy de Impulso Local BCN (estoy en Sants). Vi {l['nombre']} en {l['barrio']} "
-            f"y preparé sin compromiso una vista previa de cómo quedaría vuestra web con botón directo a WhatsApp: "
-            f"{public_demo_url} — ¿Qué te parece?"
+            f"Hola, ¿qué tal? Soy Joaquín, diseñador web aquí en Sants (Impulso Local BCN). "
+            f"Estaba mirando negocios de {l['barrio']} en Google Maps y vi {l['nombre']}, pero noté que {detalle}. "
+            f"Como trabajo con locales del barrio, os armé este borrador visual de cómo quedaría vuestra página con botón directo a WhatsApp "
+            f"(y si no tenéis logo, os diseño uno sin coste adicional): {public_demo_url} "
+            f"— Si os gusta la idea o queréis ajustarla a vuestro gusto, me decís sin compromiso. ¡Un saludo!"
         )
         wa_url = f"https://wa.me/{wa_num}?text={quote(msg)}"
 
