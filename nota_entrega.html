@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nota de Entrega · Impulso Local BCN</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
+    body { margin: 0; background: #FAF6F0; color: #1C1917; padding: 28px 18px; }
+    .sheet { max-width: 720px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 18px; padding: 34px; }
+    .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E5DDD0; padding-bottom: 18px; margin-bottom: 22px; gap: 16px; }
+    .head img { height: 48px; }
+    .meta { text-align: right; font-size: 13px; color: #57534E; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: #78716C; text-transform: uppercase; margin-bottom: 4px; }
+    input, textarea { width: 100%; border: 1px solid #E5DDD0; border-radius: 8px; padding: 9px 11px; font-size: 14px; background: #FAF6F0; color: #1C1917; }
+    textarea { min-height: 90px; }
+    .total-box { background: #A7F3D0; color: #064E3B; padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 18px; margin-top: 16px; }
+    .actions { margin-top: 20px; display: flex; gap: 10px; }
+    button { border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 700; cursor: pointer; background: #1C1917; color: #FAF6F0; }
+    @media print { body { background: #fff; padding: 0; } .sheet { border: 0; } .actions { display: none; } input, textarea { border: 0; background: #fff; padding: 2px 0; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="head">
+      <img src="logo.svg" alt="Impulso Local BCN" />
+      <div class="meta">
+        <strong>Nota de Servicio y Entrega</strong><br/>
+        Joaquín · Sants, Barcelona<br/>
+        WhatsApp: +34 654 205 129
+      </div>
+    </div>
+
+    <div class="grid">
+      <div><label>Cliente / Negocio</label><input placeholder="Ej. Lampisteria Radas" /></div>
+      <div><label>Fecha</label><input id="fecha" /></div>
+      <div><label>Contacto</label><input placeholder="Nombre del responsable" /></div>
+      <div><label>Método de pago</label><input placeholder="Efectivo / Bizum / PayPal" /></div>
+    </div>
+
+    <label>Servicios entregados</label>
+    <textarea>- Optimización de ficha en Google Maps
+- Mini-web enfocada a ventas con botón directo a WhatsApp
+- Diseño de logo incluido sin coste adicional
+- Sesión rápida de fotos en el local</textarea>
+
+    <div class="total-box">
+      <span>Total abonado</span>
+      <input value="95 €" style="width:110px;text-align:right;font-weight:800;font-size:18px;background:transparent;border:0;color:#064E3B" />
+    </div>
+
+    <div class="actions">
+      <button onclick="window.print()">🖨️ Imprimir o Guardar como PDF</button>
+    </div>
+  </div>
+  <script>document.getElementById('fecha').value = new Date().toLocaleDateString('es-ES');</script>
+</body>
+</html>
