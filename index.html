@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impulso Local BCN · Webs y Google Maps para Negocios en Barcelona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+    body { background: #FAF6F0; color: #1C1917; line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 28px; border-bottom: 1px solid #E5DDD0; gap: 16px; flex-wrap: wrap; }
+    header img { height: 48px; width: auto; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #BAE6FD; color: #0369A1; }
+    .hero { padding: 52px 0 38px; max-width: 700px; }
+    h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.03em; margin: 14px 0 16px; }
+    .lead { font-size: 18px; color: #57534E; margin-bottom: 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px; }
+    .btn-dark { background: #1C1917; color: #FAF6F0; }
+    .btn-mint { background: #A7F3D0; color: #064E3B; }
+    section { margin-top: 40px; }
+    h2 { font-size: 24px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 18px; padding: 20px; box-shadow: 0 8px 24px rgba(28,25,23,0.04); }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: #57534E; margin-bottom: 14px; }
+    .link { color: #0369A1; font-weight: 700; font-size: 13px; text-decoration: none; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid #E5DDD0; font-size: 13px; color: #78716C; text-align: center; }
+    @media (max-width: 700px) { h1 { font-size: 32px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="logo.svg" alt="Impulso Local BCN" />
+      <span class="pill">Sants · Eixample · Barcelona</span>
+    </header>
+
+    <div class="hero">
+      <span class="pill" style="background:#FDE6D8;color:#9A3412">Estudio de Visibilidad Local</span>
+      <h1>Ayudamos a negocios de barrio en Barcelona a conseguir más clientes.</h1>
+      <p class="lead">Diseñamos mini-webs rápidas con botón directo a WhatsApp, optimizamos tu ficha de Google Maps y creamos fotos y vídeos reales de tu local.</p>
+      <div class="cta-row">
+        <a class="btn btn-mint" href="demos/lampisteria-radas.html">Ver ejemplo: Fontanería</a>
+        <a class="btn btn-dark" href="demos/ab-muqeet-sofa-house.html">Ver ejemplo: Tienda de Sofás</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>Propuestas de ejemplo en Barcelona</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Lampisteria Radas</h3>
+          <p>Poble-sec · Fontanería, electricidad y calderas con botón directo a WhatsApp.</p>
+          <a class="link" href="demos/lampisteria-radas.html">Abrir demo →</a>
+        </div>
+        <div class="card">
+          <h3>Ab Muqeet Sofa House</h3>
+          <p>Poble-sec · Sofás a medida, tapizado y entrega en Barcelona.</p>
+          <a class="link" href="demos/ab-muqeet-sofa-house.html">Abrir demo →</a>
+        </div>
+        <div class="card">
+          <h3>Serralleria Ferrer Mengual</h3>
+          <p>Eixample Esquerra · Cerrajería 24h y alta seguridad.</p>
+          <a class="link" href="demos/serralleria-ferrer-mengual.html">Abrir demo →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Impulso Local BCN · Barcelona</footer>
+  </div>
+</body>
+</html>
