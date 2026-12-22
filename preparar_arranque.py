@@ -61,9 +61,9 @@ def main() -> None:
         msg = (
             f"Hola, ¿qué tal? Soy Joaquín, diseñador web aquí en Sants (Impulso Local BCN). "
             f"Estaba mirando negocios de {l['barrio']} en Google Maps y vi {l['nombre']}, pero noté que {detalle}. "
-            f"Como trabajo con locales del barrio, os armé este borrador visual de cómo quedaría vuestra página con botón directo a WhatsApp "
-            f"(y si no tenéis logo, os diseño uno sin coste adicional): {public_demo_url} "
-            f"— Si os gusta la idea o queréis ajustarla a vuestro gusto, me decís sin compromiso. ¡Un saludo!"
+            f"Como trabajo con locales del barrio, os armé un borrador de cómo quedaría vuestra página con botón directo a WhatsApp "
+            f"(y si no tenéis logo, os diseño uno sin coste adicional). "
+            f"¿Os importa si os paso por aquí una captura o el enlace para que lo veáis sin compromiso? ¡Un saludo!"
         )
         wa_url = f"https://wa.me/{wa_num}?text={quote(msg)}"
 
