@@ -18,13 +18,22 @@ PUBLIC_BASE = "https://impulsolocalbcn.pages.dev"
 def main() -> None:
     leads = json.loads(LEADS_JSON.read_text(encoding="utf-8"))
     target_barrios = {"Sants", "Poble-sec", "Sant Antoni", "Eixample Esquerra"}
-    top = [
+    candidates = [
         l
         for l in leads
         if l.get("prioridad") == "ALTA"
         and l.get("telefono")
         and l.get("barrio") in target_barrios
-    ][:10]
+    ]
+    # Priorizar móviles españoles (6xx / 7xx) antes que fijos (93x) para WhatsApp
+    def is_mobile(lead: dict) -> int:
+        digits = re.sub(r"\D+", "", lead.get("telefono", ""))
+        if digits.startswith("34"):
+            digits = digits[2:]
+        return 0 if digits.startswith(("6", "7")) else 1
+
+    candidates.sort(key=is_mobile)
+    top = candidates[:10]
 
     app.DEMOS_DIR.mkdir(parents=True, exist_ok=True)
     md_lines = [
@@ -83,7 +92,8 @@ def main() -> None:
           <p class="meta">{html.escape(l.get('categoria', ''))} · {html.escape(l.get('direccion') or 'Ver en Google Maps')}<br/>📞 {html.escape(l.get('telefono', ''))}</p>
           <div class="actions">
             <a class="btn btn-mint" href="{wa_url}" target="_blank">💬 Enviar WhatsApp</a>
-            <a class="btn btn-blue" href="{public_demo_url}" target="_blank">🌐 Ver Demo Online</a>
+            <button class="btn btn-outline" onclick='copyMsg({json.dumps(msg)})'>📋 Copiar mensaje</button>
+            <a class="btn btn-blue" href="{public_demo_url}" target="_blank">🌐 Demo</a>
             <a class="btn btn-outline" href="{html.escape(l.get('google_maps_url', '#'))}" target="_blank">🗺️ Maps</a>
           </div>
         </div>""")
@@ -131,6 +141,12 @@ def main() -> None:
     </header>
     <div class="grid">{''.join(cards_html)}</div>
   </div>
+  <script>
+    function copyMsg(txt) {{
+      navigator.clipboard.writeText(txt);
+      alert('Mensaje copiado. Pégalo en WhatsApp.');
+    }}
+  </script>
 </body>
 </html>"""
     out_html = BASE_DIR / "cola_arranque_manana.html"
