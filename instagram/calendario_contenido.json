@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dia-04",
+    "tipo": "reel",
+    "titulo": "Compra Inteligente: 1 Cliente Paga Todo",
+    "hook": "Un solo cliente nuevo en Barcelona ya cubre tu web entera.",
+    "voz": "Piénsalo así. Si tienes una empresa de reformas, fontanería o una tienda en Barcelona, cuánto vale un solo cliente nuevo para ti. Con una mini web rápida conectada a tu WhatsApp, ese primer cliente ya paga toda la inversión y el resto del año es ganancia limpia. Escríbenos DEMO y te enseñamos tu borrador gratis.",
+    "metrica_antes": "Ficha sin web",
+    "metrica_despues": "Web + WhatsApp",
+    "valor_antes": "0 clics directos",
+    "valor_despues": "+40% consultas",
+    "caption": "La mejor inversión para un negocio local no es la más cara, sino la que se paga sola con el primer cliente 💡\n\nSi tienes un oficio o comercio en Barcelona, pregúntate cuántos vecinos buscan tu servicio en Google Maps cada semana.\n\nEscríbenos \"DEMO\" por DM y te preparamos tu borrador visual sin compromiso.\n\n#Barcelona #NegociosBarcelona #Sants #Eixample #InversionInteligente #ComercioLocalBCN #ImpulsoLocalBCN"
+  },
+  {
+    "id": "dia-05",
+    "tipo": "carrusel",
+    "titulo": "Qué gana tu negocio en los primeros 30 días",
+    "slides": [
+      {"tag": "ANÁLISIS ROI", "h1": "Qué gana tu negocio al tener presencia local seria", "sub": "No es diseño por estética: es capturar búsquedas que hoy se lleva otro local de tu calle."},
+      {"tag": "BENEFICIO 01", "h1": "Dejas de depender solo del boca a boca", "sub": "Quien acaba de mudarse al barrio busca primero en Google Maps, no pregunta en la esquina."},
+      {"tag": "BENEFICIO 02", "h1": "Filtros de clientes listos para comprar", "sub": "Cuando ven tus servicios, fotos y horarios claros, te escriben por WhatsApp para pedir hora o presupuesto."},
+      {"tag": "SIN RIESGO", "h1": "Ve primero tu propuesta antes de decidir", "sub": "Escríbenos \"DEMO\" por DM y te preparamos un borrador real con logo incluido si no tienes."}
+    ],
+    "caption": "El boca a boca es genial, pero hoy las búsquedas empiezan en el móvil 📍\n\nCuando tu ficha de Google Maps y tu mini-web están claras, cada semana llegan vecinos nuevos que ni sabían que estabas a dos calles.\n\nEscríbenos \"DEMO\" por mensaje directo y mira cómo quedaría tu negocio.\n\n#Barcelona #ComercioLocal #Sants #Poblesec #MarketingLocal #ImpulsoLocalBCN"
+  },
+  {
+    "id": "dia-06",
+    "tipo": "reel",
+    "titulo": "Por qué Google Maps te oculta si no tienes web",
+    "hook": "Google premia a los negocios completos.",
+    "voz": "Cuando dos negocios compiten en la misma calle de Barcelona, Google Maps muestra primero al que tiene ficha completa, fotos actuales y enlace web. Si tu ficha está vacía, estás regalando búsquedas gratis todos los días. Pídenos tu borrador por mensaje directo.",
+    "metrica_antes": "Ficha incompleta",
+    "metrica_despues": "Perfil optimizado",
+    "valor_antes": "Poca visibilidad",
+    "valor_despues": "Top 3 del barrio",
+    "caption": "En Google Maps no gana siempre el local más grande, sino el que tiene la ficha mejor cuidada 📌\n\nEscríbenos \"MAPS\" por DM y revisamos cómo aparece tu negocio hoy en tu barrio.\n\n#GoogleMapsBarcelona #Barcelona #NegociosLocales #Sants #ImpulsoLocalBCN"
+  },
+  {
+    "id": "dia-07",
+    "tipo": "carrusel",
+    "titulo": "Logo sin coste adicional incluido",
+    "slides": [
+      {"tag": "IDENTIDAD VISUAL", "h1": "¿Sin logo o con uno antiguo? Lo incluimos", "sub": "No hace falta contratar diseño aparte para que tu negocio se vea profesional desde el primer día."},
+      {"tag": "CONFIANZA", "h1": "La imagen decide si confían en ti", "sub": "Un logotipo limpio en tu web y en tu WhatsApp Business multiplica la seriedad ante un cliente nuevo."},
+      {"tag": "INCLUIDO", "h1": "Propuesta completa lista en 48 horas", "sub": "Web rápida + Google Maps + propuesta de logo adaptada a tu oficio y colores."},
+      {"tag": "PRUÉBALO GRATIS", "h1": "¿Quieres ver cómo quedaría el tuyo?", "sub": "Escríbenos \"LOGO\" por mensaje directo y te enviamos un borrador gratuito."}
+    ],
+    "caption": "Muchos talleres y tiendas en Barcelona tienen un trabajo impecable, pero su imagen digital no les hace justicia 🎨\n\nPor eso, si no tienes logo o quieres renovarlo, lo diseñamos sin coste adicional al preparar tu web.\n\nEscríbenos \"LOGO\" por DM y hablamos.\n\n#DisenoBarcelona #ComercioLocalBCN #IdentidadVisual #Sants #ImpulsoLocalBCN"
+  }
+]

@@ -1,0 +1,40 @@
+name: Fabrica de Contenido Instagram (Impulso Local BCN)
+
+on:
+  schedule:
+    # Lunes, miercoles y viernes a las 10:00 UTC (11:00 hora de Barcelona)
+    - cron: "0 10 * * 1,3,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar_contenido:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python y dependencias
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg, edge-tts y playwright
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg google-chrome-stable
+          pip install edge-tts playwright
+          playwright install chromium
+
+      - name: Generar siguiente pieza del calendario
+        run: python instagram/fabrica_contenido_ig.py
+
+      - name: Guardar pieza en el repositorio
+        run: |
+          git config user.name "Impulso Local Content Bot"
+          git config user.email "bot@impulsolocal.bcn"
+          git add instagram/cola_publicacion/ instagram/estado_contenido.json
+          git diff --staged --quiet || git commit -m "Nueva pieza de contenido IG generada en la nube"
+          git push

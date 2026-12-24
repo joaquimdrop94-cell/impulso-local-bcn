@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Impulso Local BCN · Dynamic Multi-Scene Reel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #FAF6F0; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <script>
+    const W = 1080, H = 1920;
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+
+    let CONFIG = {
+      duration: 16,
+      words: [],
+      titulo: 'La Paradoja de Google Maps',
+      metrica_antes: 'Ficha sin web',
+      metrica_despues: 'Web + WhatsApp',
+      valor_antes: '0 clics directos',
+      valor_despues: '+40% consultas'
+    };
+
+    window.setShortConfig = (cfg) => { CONFIG = cfg; };
+    function easeOut(x) { return 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3); }
+
+    function roundRect(x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
+    }
+
+    function getActiveChunk(t) {
+      const words = CONFIG.words || [];
+      for (let i = 0; i < words.length; i += 3) {
+        const slice = words.slice(i, i + 3);
+        const start = slice[0].start;
+        const end = slice[slice.length - 1].end;
+        if (t >= start && t <= end + 0.14) return slice.map(w => w.text).join(' ');
+      }
+      return '';
+    }
+
+    window.renderFrame = (t) => {
+      const dur = CONFIG.duration || 16;
+      const p = Math.min(1, t / dur);
+
+      // Background
+      ctx.fillStyle = '#FAF6F0';
+      ctx.fillRect(0, 0, W, H);
+
+      // Top bar
+      roundRect(70, 88, 380, 58, 29, '#FFFFFF', '#E5DDD0');
+      ctx.fillStyle = '#1C1917';
+      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('📍 IMPULSO LOCAL BCN', 98, 126);
+
+      // Scene Switcher (Dynamic cuts every ~25% of video!)
+      if (p < 0.28) {
+        // SCENE 1: Google Maps Pin Zoom + Error 404 Shock
+        const z = easeOut(p / 0.28);
+        roundRect(70, 210, 940, 940, 40, '#FFFFFF', '#E5DDD0');
+        // Map grid lines
+        ctx.strokeStyle = '#E5DDD0'; ctx.lineWidth = 2;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath(); ctx.moveTo(110 + i * 160, 250); ctx.lineTo(110 + i * 160, 1110); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(110, 280 + i * 150); ctx.lineTo(970, 280 + i * 150); ctx.stroke();
+        }
+        // Pulsing map pin
+        const pinScale = 0.8 + z * 0.35;
+        ctx.save();
+        ctx.translate(540, 560);
+        ctx.scale(pinScale, pinScale);
+        ctx.beginPath(); ctx.arc(0, 0, 75, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.16)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2);
+        ctx.fillStyle = '#E11D48'; ctx.fill();
+        ctx.restore();
+
+        roundRect(220, 720, 640, 150, 24, '#FDE6D8', '#FDBA74');
+        ctx.fillStyle = '#9A3412';
+        ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('⚠️ Ficha sin web / Enlace roto', 540, 790);
+        ctx.font = '600 26px Inter, sans-serif';
+        ctx.fillText('El vecino cierra y busca otro local', 540, 838);
+
+      } else if (p < 0.56) {
+        // SCENE 2: 3-Second Friction Timer
+        const s2 = (p - 0.28) / 0.28;
+        const secs = (s2 * 4.8).toFixed(1);
+        roundRect(70, 210, 940, 940, 40, '#1C1917', null);
+        ctx.fillStyle = '#FDE6D8';
+        ctx.font = '700 30px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('PRUEBA DE VELOCIDAD EN MÓVIL', 540, 340);
+
+        ctx.fillStyle = '#FAF6F0';
+        ctx.font = '800 180px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${secs}s`, 540, 620);
+
+        roundRect(190, 740, 700, 110, 24, 'rgba(255,255,255,0.08)', null);
+        ctx.fillStyle = '#FDBA74';
+        ctx.font = '700 32px Inter, sans-serif';
+        ctx.fillText('Más de 3s esperando = cliente perdido', 540, 808);
+
+      } else if (p < 0.84) {
+        // SCENE 3: Live Phone Solution + Rising ROI Curve
+        const s3 = easeOut((p - 0.56) / 0.25);
+        roundRect(70, 210, 940, 940, 40, '#FFFFFF', '#E5DDD0');
+        ctx.fillStyle = '#1C1917';
+        ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Solución en 1 clic: WhatsApp directo', 540, 300);
+
+        // Phone card mockup
+        roundRect(240, 350, 600, 340, 30, '#FAF6F0', '#E5DDD0');
+        ctx.fillStyle = '#1C1917';
+        ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Tu Negocio en el Barrio', 540, 435);
+        ctx.fillStyle = '#57534E';
+        ctx.font = '600 24px Inter, sans-serif';
+        ctx.fillText('Logo propio + Servicios + Horarios', 540, 485);
+        roundRect(300, 535, 480, 95, 22, '#A7F3D0', null);
+        ctx.fillStyle = '#064E3B';
+        ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('💬 Pedir presupuesto ahora', 540, 595);
+
+        // Rising bar
+        roundRect(160, 760, 760, 70, 35, '#FAF6F0', '#E5DDD0');
+        roundRect(160, 760, Math.max(60, 760 * s3), 70, 35, '#10B981', null);
+        ctx.fillStyle = '#047857';
+        ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(CONFIG.valor_despues || '+40% consultas', 540, 900);
+
+      } else {
+        // SCENE 4: Clean Solution Offer (no hard selling)
+        roundRect(70, 210, 940, 940, 40, '#BAE6FD', null);
+        ctx.fillStyle = '#0C4A6E';
+        ctx.font = '800 58px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Haz la prueba hoy', 540, 540);
+        ctx.font = '600 34px Inter, sans-serif';
+        ctx.fillText('Te preparamos un borrador visual', 540, 625);
+        ctx.fillText('gratis para tu negocio en Barcelona', 540, 675);
+      }
+
+      // Kinetic Subtitles (Safe zone y = 73%)
+      const chunk = getActiveChunk(t);
+      if (chunk) {
+        ctx.font = '800 56px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        const mw = Math.min(920, ctx.measureText(chunk).width + 72);
+        roundRect((W - mw) / 2, 1320, mw, 106, 26, '#1C1917', null);
+        ctx.fillStyle = '#FAF6F0';
+        ctx.fillText(chunk, W / 2, 1392);
+      }
+
+      // Bottom CTA Pill
+      roundRect(130, 1570, 820, 92, 46, '#A7F3D0', null);
+      ctx.fillStyle = '#064E3B';
+      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('📩 Escríbenos "DEMO" para ver cómo quedaría el tuyo', W / 2, 1627);
+
+      return canvas.toDataURL('image/jpeg', 0.92);
+    };
+  </script>
+</body>
+</html>
