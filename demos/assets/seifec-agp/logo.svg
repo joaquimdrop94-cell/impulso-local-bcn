@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" width="320" height="72">
+  <rect x="2" y="8" width="56" height="56" rx="16" fill="#0284C7"/>
+  <g transform="translate(6,12)"><path d="M24 10c-5 7-9 12-9 17a9 9 0 0018 0c0-5-4-10-9-17z" fill="#fff"/></g>
+  <text x="72" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">Seifec-AGP</text>
+  <text x="72" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#475569" letter-spacing="1.6">LES CORTS</text>
+</svg>

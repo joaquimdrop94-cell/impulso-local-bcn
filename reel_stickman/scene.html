@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Impulso Local BCN · Stickman 3D Reel</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    #comp { position: fixed; inset: 0; width: 1080px; height: 1920px; display: block; }
+  </style>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+  <canvas id="comp" width="1080" height="1920"></canvas>
+  <script>
+    const W = 1080, H = 1920;
+    const comp = document.getElementById('comp');
+    const ctx = comp.getContext('2d');
+
+    const glCanvas = document.createElement('canvas');
+    glCanvas.width = W; glCanvas.height = H;
+
+    const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#232533');
+    scene.fog = new THREE.FogExp2('#232533', 0.032);
+
+    const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 80);
+
+    // Lighting (Preset B: warm key + cool fill + god-rays)
+    const amb = new THREE.AmbientLight('#475569', 0.85);
+    scene.add(amb);
+
+    const keyLight = new THREE.DirectionalLight('#FFD29D', 2.4);
+    keyLight.position.set(5, 9, 6);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight('#BAE6FD', 1.1);
+    rimLight.position.set(-5, 5, -5);
+    scene.add(rimLight);
+
+    const shopLamp = new THREE.PointLight('#FBBF24', 2.2, 14);
+    shopLamp.position.set(0, 3.8, 0.5);
+    scene.add(shopLamp);
+
+    // Volumetric God-Ray Cone
+    const rayGeo = new THREE.ConeGeometry(2.8, 6.5, 24, 1, true);
+    const rayMat = new THREE.MeshBasicMaterial({
+      color: '#FDE68A', transparent: true, opacity: 0.12,
+      blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+    });
+    const godRay = new THREE.Mesh(rayGeo, rayMat);
+    godRay.position.set(0.8, 2.8, -1.2);
+    godRay.rotation.z = 0.25;
+    scene.add(godRay);
+
+    // Floor & Walls (Neighborhood Shop + Street Window)
+    const floorMat = new THREE.MeshStandardMaterial({ color: '#4B362A', roughness: 0.75 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const wallMat = new THREE.MeshStandardMaterial({ color: '#2E293A', roughness: 0.85 });
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(16, 8, 0.4), wallMat);
+    backWall.position.set(0, 4, -3.5);
+    backWall.receiveShadow = true;
+    scene.add(backWall);
+
+    // Wooden Counter
+    const woodMat = new THREE.MeshStandardMaterial({ color: '#8F492D', roughness: 0.55 });
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.15, 1.1), woodMat);
+    counter.position.set(0, 0.575, 0.4);
+    counter.castShadow = true; counter.receiveShadow = true;
+    scene.add(counter);
+
+    const topMat = new THREE.MeshStandardMaterial({ color: '#C27D4E', roughness: 0.4 });
+    const counterTop = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.12, 1.25), topMat);
+    counterTop.position.set(0, 1.2, 0.4);
+    counterTop.castShadow = true;
+    scene.add(counterTop);
+
+    // Shelves on back wall
+    for (let y of [1.8, 2.9]) {
+      const shelf = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.1, 0.5), woodMat);
+      shelf.position.set(0, y, -3.1);
+      scene.add(shelf);
+      for (let x = -2.2; x <= 2.2; x += 0.9) {
+        const box = new THREE.Mesh(
+          new THREE.BoxGeometry(0.45, 0.5, 0.35),
+          new THREE.MeshStandardMaterial({ color: x < 0 ? '#0284C7' : (x > 0.5 ? '#10B981' : '#F59E0B'), roughness: 0.5 })
+        );
+        box.position.set(x, y + 0.3, -3.08);
+        box.castShadow = true;
+        scene.add(box);
+      }
+    }
+
+    // Storefront window frame on right/back
+    const winGlow = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 3.0),
+      new THREE.MeshBasicMaterial({ color: '#BAE6FD', transparent: true, opacity: 0.28 })
+    );
+    winGlow.position.set(-4.5, 2.3, -3.25);
+    scene.add(winGlow);
+
+    // Floating Golden Particles
+    const pCount = 90;
+    const pPos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 8;
+      pPos[i * 3 + 1] = Math.random() * 4.5 + 0.3;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 6;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    const pMat = new THREE.PointsMaterial({ color: '#FDE68A', size: 0.06, transparent: true, opacity: 0.75 });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    // Stickman 3D Builder (Rick's Clips style: white sphere head + thick black outline + 3D torso + stick limbs)
+    function createStickman(torsoColor, hasCap = false) {
+      const g = new THREE.Group();
+      const inkMat = new THREE.MeshBasicMaterial({ color: '#111111', toneMapped: false });
+      const headMat = new THREE.MeshBasicMaterial({ color: '#F8F8F6', toneMapped: false });
+      const hullMat = new THREE.MeshBasicMaterial({ color: '#111111', side: THREE.BackSide, toneMapped: false });
+
+      // Head + BackSide ink outline
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.92, 0);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 24), headMat);
+      const headHull = new THREE.Mesh(new THREE.SphereGeometry(0.395, 24, 24), hullMat);
+      headGroup.add(head, headHull);
+
+      // Eyes & Mouth (toneMapped: false)
+      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), inkMat);
+      eyeL.position.set(-0.11, 0.04, 0.34);
+      const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), inkMat);
+      eyeR.position.set(0.11, 0.04, 0.34);
+
+      const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.035, 0.03), inkMat);
+      mouth.position.set(0, -0.1, 0.35);
+      headGroup.add(eyeL, eyeR, mouth);
+
+      if (hasCap) {
+        const cap = new THREE.Mesh(
+          new THREE.SphereGeometry(0.37, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.6 })
+        );
+        cap.position.y = 0.04;
+        const brim = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 0.25), new THREE.MeshStandardMaterial({ color: '#D97706' }));
+        brim.position.set(0, 0.05, 0.3);
+        headGroup.add(cap, brim);
+      }
+      g.add(headGroup);
+
+      // 3D Torso
+      const torsoMat = new THREE.MeshStandardMaterial({ color: torsoColor, roughness: 0.6 });
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.72, 16), torsoMat);
+      torso.position.set(0, 1.22, 0);
+      torso.castShadow = true;
+      g.add(torso);
+
+      // Stick Arms
+      const armGeo = new THREE.CylinderGeometry(0.032, 0.032, 0.58, 10);
+      armGeo.translate(0, -0.29, 0);
+      const armL = new THREE.Mesh(armGeo, inkMat);
+      armL.position.set(-0.24, 1.5, 0);
+      const armR = new THREE.Mesh(armGeo, inkMat);
+      armR.position.set(0.24, 1.5, 0);
+      g.add(armL, armR);
+
+      // Stick Legs
+      const legGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.86, 10);
+      legGeo.translate(0, -0.43, 0);
+      const legL = new THREE.Mesh(legGeo, inkMat);
+      legL.position.set(-0.11, 0.86, 0);
+      const legR = new THREE.Mesh(legGeo, inkMat);
+      legR.position.set(0.11, 0.86, 0);
+      g.add(legL, legR);
+
+      return { group: g, head: headGroup, mouth, armL, armR, legL, legR };
+    }
+
+    const shopkeeper = createStickman('#EA580C', false);
+    shopkeeper.group.position.set(0, 0, -0.5);
+    scene.add(shopkeeper.group);
+
+    const customer = createStickman('#0284C7', true);
+    customer.group.position.set(-3.2, 0, 2.2);
+    scene.add(customer.group);
+
+    // 3D Smartphone Prop with dynamic screen canvas texture
+    const phoneCanvas = document.createElement('canvas');
+    phoneCanvas.width = 256; phoneCanvas.height = 512;
+    const pctx = phoneCanvas.getContext('2d');
+    const phoneTex = new THREE.CanvasTexture(phoneCanvas);
+    function drawPhoneScreen(isGood) {
+      pctx.fillStyle = isGood ? '#FAF6F0' : '#1E293B';
+      pctx.fillRect(0, 0, 256, 512);
+      pctx.fillStyle = isGood ? '#1C1917' : '#F8FAFC';
+      pctx.font = 'bold 26px sans-serif';
+      pctx.textAlign = 'center';
+      pctx.fillText(isGood ? 'TU NEGOCIO' : 'SIN WEB', 128, 130);
+      if (isGood) {
+        pctx.fillStyle = '#10B981';
+        pctx.fillRect(28, 220, 200, 66);
+        pctx.fillStyle = '#FFFFFF';
+        pctx.font = 'bold 20px sans-serif';
+        pctx.fillText('💬 WhatsApp', 128, 260);
+      } else {
+        pctx.fillStyle = '#EF4444';
+        pctx.fillRect(48, 220, 160, 56);
+        pctx.fillStyle = '#FFFFFF';
+        pctx.font = 'bold 20px sans-serif';
+        pctx.fillText('ERROR 404', 128, 255);
+      }
+      phoneTex.needsUpdate = true;
+    }
+    drawPhoneScreen(false);
+
+    const phone = new THREE.Mesh(
+      new THREE.BoxGeometry(0.32, 0.62, 0.04),
+      [
+        new THREE.MeshBasicMaterial({ color: '#111111' }),
+        new THREE.MeshBasicMaterial({ color: '#111111' }),
+        new THREE.MeshBasicMaterial({ color: '#111111' }),
+        new THREE.MeshBasicMaterial({ color: '#111111' }),
+        new THREE.MeshBasicMaterial({ map: phoneTex, toneMapped: false }),
+        new THREE.MeshBasicMaterial({ color: '#111111' }),
+      ]
+    );
+    phone.position.set(0.3, 1.38, 0.35);
+    scene.add(phone);
+
+    let CAPS = { duration: 15.0, words: [] };
+    window.setCaps = (data) => { CAPS = data; };
+
+    function getActiveChunk(t) {
+      const words = CAPS.words || [];
+      for (let i = 0; i < words.length; i += 2) {
+        const w1 = words[i];
+        const w2 = words[i + 1];
+        const start = w1.start;
+        const end = w2 ? w2.end : w1.end + 0.15;
+        if (t >= start && t <= end + 0.12) {
+          return (w1.text + (w2 ? ' ' + w2.text : '')).trim();
+        }
+      }
+      return '';
+    }
+
+    function isSpeaking(t) {
+      return (CAPS.words || []).some(w => t >= w.start && t <= w.end);
+    }
+
+    window.renderFrame = (t) => {
+      const dur = CAPS.duration || 15.0;
+      const p = Math.min(1, t / dur);
+
+      // Animate floating particles
+      const arr = pGeo.attributes.position.array;
+      for (let i = 0; i < pCount; i++) {
+        arr[i * 3 + 1] += 0.004;
+        if (arr[i * 3 + 1] > 4.8) arr[i * 3 + 1] = 0.3;
+      }
+      pGeo.attributes.position.needsUpdate = true;
+
+      // Lip-sync
+      const talk = isSpeaking(t);
+      shopkeeper.mouth.scale.y = talk ? (1.0 + 1.8 * Math.abs(Math.sin(t * 22))) : 1.0;
+      customer.mouth.scale.y = talk ? (1.0 + 1.4 * Math.abs(Math.cos(t * 18))) : 1.0;
+
+      // Shot Choreography (4 beats)
+      if (p < 0.25) {
+        // Shot 1: Shopkeeper worried behind counter
+        camera.position.set(Math.sin(t * 0.6) * 0.25, 2.0, 3.6);
+        camera.lookAt(0, 1.55, -0.5);
+        shopkeeper.armL.rotation.z = -0.35;
+        shopkeeper.armR.rotation.z = 0.35;
+        shopkeeper.head.rotation.y = Math.sin(t * 2.0) * 0.18;
+        phone.visible = false;
+        customer.group.position.set(-2.5 + t * 0.4, 0, 2.2);
+      } else if (p < 0.55) {
+        // Shot 2: Customer looking at SIN WEB phone
+        drawPhoneScreen(false);
+        camera.position.set(-1.1, 1.75, 4.1);
+        camera.lookAt(-1.2, 1.45, 2.2);
+        customer.group.position.set(-1.2, 0, 2.2);
+        customer.group.rotation.y = 0.35;
+        customer.armR.rotation.x = -0.9;
+        phone.visible = true;
+        phone.position.set(-0.92, 1.38, 2.55);
+        phone.rotation.set(-0.2, 0.35, 0);
+      } else if (p < 0.80) {
+        // Shot 3: Glowing good mini-web + god rays
+        drawPhoneScreen(true);
+        camera.position.set(0.55, 1.75, 2.55);
+        camera.lookAt(0, 1.45, 0.1);
+        shopkeeper.group.position.set(0, 0, -0.5);
+        shopkeeper.head.rotation.y = 0;
+        shopkeeper.armR.rotation.z = 2.2; // waving excitedly
+        phone.visible = true;
+        phone.position.set(0.32, 1.52, 0.45);
+        phone.rotation.set(0, -0.2, Math.sin(t * 3) * 0.04);
+      } else {
+        // Shot 4: Customer enters happily
+        drawPhoneScreen(true);
+        const k = (p - 0.80) / 0.20;
+        camera.position.set(0.2, 1.9, 3.8 - k * 0.4);
+        camera.lookAt(0, 1.5, 0.2);
+        customer.group.position.set(-1.2 + k * 0.6, 0, 1.8 - k * 0.6);
+        customer.group.rotation.y = 2.4;
+        customer.armL.rotation.z = -2.3;
+        phone.visible = false;
+      }
+
+      renderer.render(scene, camera);
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(glCanvas, 0, 0);
+
+      // Subtitles (Sans-serif Bold white + thick black stroke at y = 74%)
+      const chunk = getActiveChunk(t);
+      if (chunk && p < 0.96) {
+        ctx.font = '900 74px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 16;
+        ctx.strokeStyle = '#111111';
+        ctx.strokeText(chunk, W / 2, H * 0.74);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(chunk, W / 2, H * 0.74);
+      }
+
+      // Iris-out transition at the very end (last 0.6s)
+      if (p > 0.94) {
+        const irisP = (p - 0.94) / 0.06;
+        const maxR = Math.hypot(W, H) * 0.6;
+        const r = Math.max(0, maxR * (1 - irisP));
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, W, H);
+        ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2, true);
+        ctx.fillStyle = '#000000';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      return comp.toDataURL('image/jpeg', 0.90);
+    };
+  </script>
+</body>
+</html>

@@ -2,5 +2,5 @@
   <rect width="400" height="220" fill="#FCE7F3"/>
   <circle cx="200" cy="95" r="48" fill="#FCE7F3"/><circle cx="182" cy="82" r="10" fill="none" stroke="#BE185D" stroke-width="4"/><circle cx="218" cy="82" r="10" fill="none" stroke="#BE185D" stroke-width="4"/><path d="M188 92l24 32M212 92l-24 32" stroke="#BE185D" stroke-width="4" stroke-linecap="round"/>
   <rect x="16" y="168" width="368" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.92"/>
-  <text x="28" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1F1218">Servicio Principal</text>
+  <text x="28" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1F1218">Corte, Barba y Estilo</text>
 </svg>
