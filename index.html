@@ -6,109 +6,144 @@
   <title>Impulso Local BCN · Diseño Web y Google Maps para Negocios en Barcelona</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
+    :root {
+      --bg: #FAF7F2;
+      --sand: #F2ECE1;
+      --white: #FFFFFF;
+      --border: #E2D9CB;
+      --indigo: #1E3A5F;
+      --terracotta: #C85A32;
+      --emerald: #0E7C5B;
+      --mint: #D1FAE5;
+      --sky: #DCEEFB;
+      --text: #1A1D23;
+      --muted: #525866;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
     html { scroll-behavior: smooth; }
-    body { background: #FAF6F0; color: #1C1917; line-height: 1.6; }
-    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--indigo); }
+    .tabular { font-variant-numeric: tabular-nums; }
 
+    /* Scroll progress bar */
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--terracotta); z-index: 60; transition: width 0.1s linear; }
+
+    /* Sticky Nav */
     .nav {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(250, 246, 240, 0.9); backdrop-filter: blur(12px);
-      border-bottom: 1px solid #E5DDD0;
+      background: rgba(250, 247, 242, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1060px; margin: 0 auto; padding: 12px 20px;
+      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
     .nav-inner img { height: 42px; width: auto; }
     .nav-links { display: flex; gap: 20px; align-items: center; font-size: 13px; font-weight: 600; }
-    .nav-links a { color: #57534E; text-decoration: none; }
-    .nav-links a:hover { color: #1C1917; }
-    .nav-cta { background: #1C1917; color: #FAF6F0 !important; padding: 9px 16px; border-radius: 999px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--indigo); }
+    .nav-cta { background: var(--indigo); color: #fff !important; padding: 9px 18px; border-radius: 999px; }
 
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .band-sand { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .band-indigo { background: var(--indigo); color: #FAF7F2; }
+    .band-indigo h2, .band-indigo h3 { color: #FFFFFF; }
+
     .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 22px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px;
+      border: 0; cursor: pointer; transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--emerald); color: #FFFFFF; }
+    .btn-indigo { background: var(--indigo); color: #FFFFFF; }
+    .btn-outline { background: var(--white); color: var(--indigo); border: 1px solid var(--border); }
 
-    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 52px 0 44px; }
-    h1 { font-size: 44px; line-height: 1.08; letter-spacing: -0.03em; margin: 14px 0 18px; }
-    .lead { font-size: 18px; color: #57534E; margin-bottom: 26px; max-width: 560px; }
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 56px 0 48px; }
+    h1 { font-size: 46px; line-height: 1.08; letter-spacing: -0.03em; margin: 14px 0 18px; }
+    .lead { font-size: 18px; color: var(--muted); margin-bottom: 26px; max-width: 560px; }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px; }
-    .btn-mint { background: #A7F3D0; color: #064E3B; }
-    .btn-blue { background: #BAE6FD; color: #0369A1; }
-    .btn-dark { background: #1C1917; color: #FAF6F0; }
-    .trust { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #78716C; font-weight: 600; }
+    .trust { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-weight: 600; }
 
     .hero-card {
-      background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 24px; padding: 28px;
-      box-shadow: 0 20px 50px rgba(28, 25, 23, 0.06);
+      background: var(--white); border: 1px solid var(--border); border-radius: 22px; padding: 28px;
+      box-shadow: 0 20px 44px -20px rgba(30, 58, 95, 0.18);
     }
-    .hero-card h3 { font-size: 18px; margin-bottom: 14px; }
-    .check-list { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #44403C; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--text); }
 
-    section { padding: 44px 0; }
-    .sec-tag { font-size: 12px; font-weight: 700; color: #0369A1; text-transform: uppercase; letter-spacing: 0.08em; }
-    h2 { font-size: 30px; letter-spacing: -0.02em; margin: 6px 0 20px; }
+    section { padding: 52px 0; }
+    .sec-tag { font-size: 12px; font-weight: 700; color: var(--terracotta); text-transform: uppercase; letter-spacing: 0.08em; }
+    h2 { font-size: 32px; letter-spacing: -0.02em; margin: 6px 0 20px; }
 
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .card {
-      background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 20px; padding: 24px;
-      box-shadow: 0 8px 24px rgba(28,25,23,0.04);
+      background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+      box-shadow: 0 10px 28px -18px rgba(30, 58, 95, 0.14);
     }
     .card h3 { font-size: 18px; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: #57534E; }
-    .link { display: inline-block; margin-top: 14px; color: #0369A1; font-weight: 700; font-size: 13px; text-decoration: none; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .link { display: inline-block; margin-top: 12px; color: var(--indigo); font-weight: 700; font-size: 13px; text-decoration: none; }
 
-    /* Mapa + Gráfico de impacto */
-    .impact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: stretch; }
-    .map-box {
-      background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 22px; overflow: hidden;
-      display: flex; flex-direction: column; min-height: 360px;
-    }
-    .map-head { padding: 16px 20px; border-bottom: 1px solid #E5DDD0; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    /* Interactive Funnel & Revenue Calculator */
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .slider-row { margin-bottom: 16px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--terracotta); cursor: pointer; }
+    .calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .calc-kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .calc-kpi .v { font-size: 24px; font-weight: 800; color: var(--indigo); }
+    .calc-kpi .l { font-size: 11px; color: var(--muted); }
+
+    /* Map */
+    .map-box { background: var(--white); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; min-height: 360px; }
+    .map-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     #publicMap { flex: 1; min-height: 290px; width: 100%; }
 
-    .chart-box {
-      background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 22px; padding: 24px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-    }
-    .bar-row { display: flex; flex-direction: column; gap: 6px; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
-    .bar-track { height: 14px; background: #FAF6F0; border-radius: 999px; overflow: hidden; border: 1px solid #E5DDD0; }
-    .bar-fill { height: 100%; border-radius: 999px; }
+    /* FAQ Accordion */
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; background: transparent; border: 0; padding: 18px 20px; font-size: 15px; font-weight: 700; color: var(--indigo); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .faq-a { padding: 0 20px 18px; font-size: 14px; color: var(--muted); display: none; }
+    .faq-item.open .faq-a { display: block; }
 
-    .circular-banner {
-      background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 22px; padding: 28px;
-      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    /* Audit Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px; outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--indigo); }
 
-    .about-box {
-      background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 24px; padding: 34px;
-      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center;
-    }
-    footer { padding: 34px 20px; text-align: center; font-size: 13px; color: #78716C; border-top: 1px solid #E5DDD0; margin-top: 28px; }
+    footer { padding: 34px 20px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
 
     @media (max-width: 840px) {
-      .hero, .about-box, .impact-grid { grid-template-columns: 1fr; }
+      .hero, .calc-grid, .form-grid { grid-template-columns: 1fr; }
       h1 { font-size: 34px; }
       .nav-links a:not(.nav-cta) { display: none; }
     }
   </style>
 </head>
 <body>
+  <div id="progress"></div>
+
   <nav class="nav">
     <div class="nav-inner">
       <img src="logo.svg" alt="Impulso Local BCN" />
       <div class="nav-links">
-        <a href="#impacto">Mapa y Resultados</a>
-        <a href="#servicios">Qué hacemos</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#revision">Qué reviso</a>
         <a href="#ejemplos">Ejemplos</a>
-        <a href="#joaquin">Sobre Joaquín</a>
-        <a class="nav-cta" href="https://wa.me/34654205129?text=Hola%20Joaqu%C3%ADn,%20vi%20Impulso%20Local%20BCN%20y%20me%20gustar%C3%ADa%20ver%20un%20borrador%20para%20mi%20negocio." target="_blank">WhatsApp directo</a>
+        <a href="#faq">Dudas</a>
+        <a class="nav-cta" href="#auditoria">Revisión GRATIS</a>
       </div>
     </div>
   </nav>
@@ -116,164 +151,256 @@
   <div class="wrap">
     <div class="hero">
       <div>
-        <span class="pill" style="background:#FDE6D8;color:#9A3412">📍 Joaquín · Sants-Montjuïc, Barcelona</span>
-        <h1>Hacemos que los vecinos de tu barrio te encuentren y te escriban por WhatsApp.</h1>
-        <p class="lead">Estudio de diseño web y visibilidad local en Barcelona. Preparamos tu página enfocada a ventas, optimizamos tu Google Maps y, <strong>si no tienes logo, te diseñamos uno sin coste adicional</strong>.</p>
+        <span class="pill" style="background:var(--sky);color:var(--indigo)">📍 Joaquín · Sants-Montjuïc, Barcelona</span>
+        <h1>Más clientes de tu barrio desde Google, sin perder ni un contacto.</h1>
+        <p class="lead">Estudio de diseño web y visibilidad local en Barcelona. Preparamos tu mini-web enfocada a ventas, optimizamos tu Google Maps y, <strong>si no tienes logo, te diseñamos uno sin coste adicional</strong>.</p>
         <div class="cta-row">
-          <a class="btn btn-mint" href="https://wa.me/34654205129?text=Hola%20Joaqu%C3%ADn,%20quiero%20pedir%20un%20borrador%20gratis%20para%20mi%20negocio." target="_blank">💬 Pedir borrador por WhatsApp</a>
-          <a class="btn btn-blue" href="#ejemplos">Ver ejemplos de negocios</a>
+          <a class="btn btn-primary" href="#auditoria">Pedir revisión gratis por WhatsApp →</a>
+          <a class="btn btn-outline" href="#ejemplos">Ver ejemplos reales</a>
         </div>
         <div class="trust">
-          <span>✓ Borrador gratis antes de decidir</span>
+          <span>✓ Gratis y sin compromiso</span>
           <span>✓ Logo incluido sin coste</span>
-          <span>✓ Economía de barrio</span>
+          <span>✓ Trato directo con Joaquín</span>
         </div>
       </div>
 
       <div class="hero-card">
-        <span class="pill" style="background:#BAE6FD;color:#0369A1;margin-bottom:12px">Todo resuelto para tu local</span>
-        <h3>Qué incluye tu propuesta</h3>
+        <span class="pill" style="background:var(--mint);color:var(--emerald);margin-bottom:12px">Enfoque 100% práctico</span>
+        <h3 style="margin-bottom:14px">Qué incluye tu propuesta</h3>
         <ul class="check-list">
           <li><strong>🌐 Mini-Web enfocada a venta:</strong> Clara, rápida en móvil y con botón directo a tu WhatsApp.</li>
           <li><strong>🎨 Logo sin coste adicional:</strong> Si aún no tienes identidad visual, creamos una para tu negocio.</li>
           <li><strong>📍 Google Maps al 100%:</strong> Horarios, servicios y palabras clave para aparecer en tu barrio.</li>
-          <li><strong>📱 Fotos y Reels reales en tu local:</strong> Sesión rápida con cámara Canon o móvil para mostrar tu trabajo real, sin poses artificiales.</li>
+          <li><strong>📱 Fotos y Reels reales en tu local:</strong> Sesión rápida con cámara Canon o móvil, sin poses artificiales.</li>
         </ul>
       </div>
     </div>
+  </div>
 
-    <section id="impacto">
-      <span class="sec-tag">Datos reales del barrio</span>
-      <h2>Visibilidad que se traduce en consultas y economía local</h2>
-      <div class="impact-grid">
+  <!-- SÍNTOMAS: ¿TE SUENA? -->
+  <div class="band-sand">
+    <div class="wrap">
+      <section>
+        <span class="sec-tag">¿Te suena?</span>
+        <h2>Cuándo te conviene pedir una revisión gratuita</h2>
+        <div class="grid-4">
+          <div class="card"><h3>No apareces en Google Maps</h3><p>Los vecinos buscan tu oficio en Sants o Eixample y salen antes otros locales más lejos.</p></div>
+          <div class="card"><h3>Tu ficha no tiene web</h3><p>Quien te ve en el móvil duda, no ve tus servicios claros y acaba llamando al de al lado.</p></div>
+          <div class="card"><h3>Web caída o lenta en móvil</h3><p>Si tarda más de 3 segundos o da aviso de "sitio no seguro", pierdes más de la mitad de las visitas.</p></div>
+          <div class="card"><h3>Tienes visitas, no WhatsApps</h3><p>Falta un botón claro y directo para que te escriban con una foto en 5 segundos.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MAPA + CALCULADORA INTERACTIVA DE EMBUDO Y VENTAS -->
+  <div class="wrap">
+    <section id="simulador">
+      <span class="sec-tag">Ejemplo · De visitas a clientes</span>
+      <h2>Calcula cuántas ventas pierdes hoy y cuánto puedes generar</h2>
+      <div class="calc-grid">
+        <div class="card">
+          <h3 style="margin-bottom:14px">Simulador de tu negocio en el barrio</h3>
+          <div class="slider-row">
+            <div class="slider-head"><span>Personas que te buscan al mes en Google</span><span id="vVisitas" class="tabular">300</span></div>
+            <input type="range" id="sVisitas" min="50" max="2000" step="50" value="300" oninput="calcFunnel()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>De cada 100, cuántas te escriben por WhatsApp</span><span id="vTasa" class="tabular">5 %</span></div>
+            <input type="range" id="sTasa" min="1" max="15" step="1" value="5" oninput="calcFunnel()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>De cada 10 consultas, cuántas compran</span><span id="vCierre" class="tabular">3 de 10</span></div>
+            <input type="range" id="sCierre" min="1" max="10" step="1" value="3" oninput="calcFunnel()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Lo que gasta un cliente medio</span><span id="vTicket" class="tabular">120 €</span></div>
+            <input type="range" id="sTicket" min="20" max="1500" step="10" value="120" oninput="calcFunnel()" />
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-kpi"><div class="v tabular" id="rContactos">15</div><div class="l">Consultas/mes</div></div>
+            <div class="calc-kpi"><div class="v tabular" id="rClientes">5</div><div class="l">Clientes nuevos</div></div>
+            <div class="calc-kpi" style="background:var(--mint)"><div class="v tabular" id="rFact" style="color:var(--emerald)">600 €</div><div class="l">Ingresos extra/mes</div></div>
+          </div>
+        </div>
+
         <div class="map-box">
           <div class="map-head">
             <div>
-              <strong id="mappedCount" style="font-size:15px">343 negocios mapeados en Barcelona</strong>
-              <div style="font-size:12px;color:#78716C">Sants, Poble-sec, Sant Antoni, Eixample y centro</div>
+              <strong id="mappedCount" style="font-size:15px">402 negocios mapeados en Barcelona</strong>
+              <div style="font-size:12px;color:var(--muted)">Economía circular: primero el comercio de tu calle</div>
             </div>
-            <span class="pill" style="background:#A7F3D0;color:#064E3B">Mapa interactivo</span>
+            <span class="pill" style="background:var(--sky);color:var(--indigo)">Mapa en vivo</span>
           </div>
           <div id="publicMap"></div>
-        </div>
-
-        <div class="chart-box">
-          <div>
-            <span class="pill" style="background:#FDE6D8;color:#9A3412;margin-bottom:10px">Por qué importa tener una web clara</span>
-            <h3 style="font-size:20px;margin-bottom:8px">Más consultas por WhatsApp, menos clientes perdidos</h3>
-            <p style="font-size:13px;color:#57534E">Una ficha sin web o con enlace roto frena al cliente en el móvil. Una mini-web directa a WhatsApp puede generar entre un <strong>35% y 45% más de contactos</strong> frente a una ficha incompleta.</p>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:14px">
-            <div class="bar-row">
-              <div class="bar-label"><span>Sin web o web con errores</span><span style="color:#9A3412">Pierde ~6 de cada 10 búsquedas</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:38%;background:#FDBA74"></div></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label"><span>Mini-web enfocada a venta + WhatsApp</span><span style="color:#047857">+35% a +45% más consultas</span></div>
-              <div class="bar-track"><div class="bar-fill" style="width:84%;background:#10B981"></div></div>
-            </div>
-          </div>
-
-          <p style="font-size:12px;color:#78716C">*Estimación basada en comportamiento de búsqueda local en móvil (clic directo a WhatsApp y llamada frente a fichas sin enlace).</p>
-        </div>
-      </div>
-
-      <div class="circular-banner" style="margin-top:18px">
-        <div style="max-width:680px">
-          <h3 style="font-size:18px;margin-bottom:4px">♻️ Compromiso con la economía circular de barrio</h3>
-          <p style="font-size:14px;color:#57534E">Queremos que los vecinos encuentren primero al taller, la ferretería, la tienda de muebles o la peluquería de su calle antes que a las grandes plataformas. Cada compra en el barrio mantiene vivo nuestro entorno.</p>
-        </div>
-        <span class="pill" style="background:#BAE6FD;color:#0369A1">Comercio local primero</span>
-      </div>
-    </section>
-
-    <section id="servicios">
-      <span class="sec-tag">Sin complicaciones técnicas</span>
-      <h2>Pensado para negocios reales de Barcelona</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Reformas y Oficios</h3>
-          <p>Fontaneros, cerrajeros, carpinteros y ferreterías. Tus clientes te escriben directo por WhatsApp con foto de lo que necesitan.</p>
-        </div>
-        <div class="card">
-          <h3>Tiendas y Mobiliario</h3>
-          <p>Muestra tus productos, dirección y horario claro en el móvil para convertir búsquedas del barrio en visitas a tienda.</p>
-        </div>
-        <div class="card">
-          <h3>Estética y Comercio</h3>
-          <p>Imagen cuidada, enlace de reserva rápida y ficha de Google Maps con fotos naturales que transmiten cercanía.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="ejemplos">
-      <span class="sec-tag">Muestras reales</span>
-      <h2>Así se ven nuestros borradores</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Lampisteria Radas</h3>
-          <p>Poble-sec · Fontanería, electricidad y calderas con botón directo a WhatsApp.</p>
-          <a class="link" href="demos/lampisteria-radas.html">Ver propuesta →</a>
-        </div>
-        <div class="card">
-          <h3>Ab Muqeet Sofa House</h3>
-          <p>Poble-sec · Sofás a medida, tapizado y entrega en Barcelona.</p>
-          <a class="link" href="demos/ab-muqeet-sofa-house.html">Ver propuesta →</a>
-        </div>
-        <div class="card">
-          <h3>Serralleria Ferrer Mengual</h3>
-          <p>Eixample Esquerra · Cerrajería 24h y alta seguridad.</p>
-          <a class="link" href="demos/serralleria-ferrer-mengual.html">Ver propuesta →</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="joaquin">
-      <div class="about-box">
-        <div>
-          <span class="pill" style="background:#A7F3D0;color:#064E3B;margin-bottom:12px">Trato directo · Cero riesgo</span>
-          <h2 style="margin:6px 0 12px">Hola, soy Joaquín</h2>
-          <p style="color:#57534E;font-size:15px">Trabajo aquí en Sants ayudando a comercios y profesionales de Barcelona a mejorar su presencia digital sin contratos ni tecnicismos. Primero te preparo un borrador visual de tu negocio (y tu logo si no tienes) para que lo veas con tus propios ojos.</p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <a class="btn btn-mint" style="justify-content:center" href="https://wa.me/34654205129?text=Hola%20Joaqu%C3%ADn,%20me%20interesa%20ver%20c%C3%B3mo%20quedar%C3%ADa%20la%20web%20de%20mi%20negocio." target="_blank">💬 Escribir a Joaquín (+34 654 205 129)</a>
-          <a class="btn btn-dark" style="justify-content:center" href="https://instagram.com/impulsolocal.bcn" target="_blank">📸 Seguir en Instagram</a>
-          <a class="btn btn-blue" style="justify-content:center" href="identidad_marca.html">🎨 Ver nuestra identidad visual</a>
         </div>
       </div>
     </section>
   </div>
 
-  <footer>© 2026 Impulso Local BCN · Sants, Barcelona</footer>
+  <!-- QUÉ REVISO + QUÉ NO ES (TRANSPARENCIA) -->
+  <div class="band-sand">
+    <div class="wrap">
+      <section id="revision">
+        <span class="sec-tag">Revisión manual de 15 minutos</span>
+        <h2>Qué reviso en tu negocio (y qué no es)</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>✓ Qué reviso personalmente</h3>
+            <ul class="check-list" style="margin-top:10px">
+              <li>• Categorías, horarios, fotos y servicios de tu ficha de Google Maps.</li>
+              <li>• Cómo apareces frente a los 3 competidores de tu misma calle.</li>
+              <li>• Velocidad y claridad de tu web en el móvil (botón a WhatsApp en &lt;3 clics).</li>
+              <li>• <strong>Qué recibes:</strong> 3 mejoras concretas por escrito + un borrador visual gratis.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>✕ Qué NO es esta revisión</h3>
+            <ul class="check-list" style="margin-top:10px">
+              <li>• No es un PDF automático de 40 páginas generado por un bot sin criterio.</li>
+              <li>• No tiene letra pequeña ni permanencias ni te pedimos tarjeta.</li>
+              <li>• <strong>Compromiso de barrio:</strong> Queremos que el dinero circule en comercios y talleres reales de Barcelona, no en grandes plataformas.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- EJEMPLOS REALES -->
+  <div class="wrap">
+    <section id="ejemplos">
+      <span class="sec-tag">Muestras reales</span>
+      <h2>Así se ven nuestros borradores por sector</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Lampisteria Radas</h3><p>Poble-sec · Fontanería, electricidad y calderas con botón directo a WhatsApp.</p><a class="link" href="demos/lampisteria-radas.html">Ver propuesta →</a></div>
+        <div class="card"><h3>Ab Muqeet Sofa House</h3><p>Poble-sec · Sofás a medida, tapizado y entrega en Barcelona.</p><a class="link" href="demos/ab-muqeet-sofa-house.html">Ver propuesta →</a></div>
+        <div class="card"><h3>Serralleria Ferrer Mengual</h3><p>Eixample Esquerra · Cerrajería 24h y alta seguridad.</p><a class="link" href="demos/serralleria-ferrer-mengual.html">Ver propuesta →</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FORMULARIO DIRECTO A WHATSAPP -->
+  <div class="band-indigo">
+    <div class="wrap">
+      <section id="auditoria">
+        <div class="calc-grid" style="align-items:center">
+          <div>
+            <span class="pill" style="background:rgba(255,255,255,0.14);color:#fff;margin-bottom:12px">Primer paso · Sin compromiso</span>
+            <h2>Pide tu revisión y borrador gratis</h2>
+            <p style="color:#DCEEFB;margin-bottom:18px">Rellena estos datos y se abrirá tu WhatsApp con el mensaje listo para hablar directamente conmigo (Joaquín, en Sants). Esta web no almacena tus datos.</p>
+            <div style="font-size:14px;color:#D1FAE5;font-weight:600">✓ Respuesta en el día · ✓ Logo incluido si no tienes</div>
+          </div>
+          <form class="card" style="color:var(--text)" onsubmit="sendAuditWA(event)">
+            <div class="form-grid">
+              <div class="full">
+                <label>¿Qué necesitas?</label>
+                <select id="fNecesidad">
+                  <option>Revisión gratis de mi Google Maps y web</option>
+                  <option>Una mini-web nueva con WhatsApp</option>
+                  <option>Mejorar mi web actual / añadir logo</option>
+                  <option>Fotos y Reels en mi local</option>
+                </select>
+              </div>
+              <div><label>Tu nombre *</label><input id="fNombre" required placeholder="Ej. Jordi" /></div>
+              <div><label>Nombre del negocio *</label><input id="fNegocio" required placeholder="Ej. Reformas Sants" /></div>
+              <div><label>Barrio en Barcelona</label><input id="fBarrio" placeholder="Ej. Sants / Poble-sec" /></div>
+              <div><label>Web actual (si tienes)</label><input id="fWeb" placeholder="https://..." /></div>
+              <div class="full"><button type="submit" class="btn btn-primary" style="width:100%">💬 Pedir por WhatsApp (+34 654 205 129) →</button></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- FAQ ACCORDION -->
+  <div class="wrap">
+    <section id="faq">
+      <span class="sec-tag">Dudas frecuentes</span>
+      <h2>Preguntas rápidas antes de escribirme</h2>
+      <div class="faq-item open">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿La revisión y el borrador visual son realmente gratis? <span>+</span></button>
+        <div class="faq-a">Sí. Revisamos tu ficha de Google Maps y preparamos un borrador visual para que veas cómo quedaría tu negocio antes de decidir nada.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Funciona si todavía no tengo página web ni logo? <span>+</span></button>
+        <div class="faq-a">Exacto, es el caso más común. Creamos tu mini-web enfocada a ventas por WhatsApp y diseñamos un logo para tu negocio sin coste adicional.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Hay permanencia o cuotas obligatorias? <span>+</span></button>
+        <div class="faq-a">No. Puedes activar tu web y tu Google Maps con un pago único, sin permanencias ni letra pequeña.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">¿Cuánto tardan en entregarlo? <span>+</span></button>
+        <div class="faq-a">En 48 horas desde que tenemos tus datos y hacemos las fotos rápidas en tu local con cámara o móvil.</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>© 2026 Impulso Local BCN · Joaquín · Sants, Barcelona · WhatsApp: +34 654 205 129</footer>
 
   <script>
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress').style.width = `${pct}%`;
+    });
+
+    function calcFunnel() {
+      const v = +document.getElementById('sVisitas').value;
+      const t = +document.getElementById('sTasa').value;
+      const c = +document.getElementById('sCierre').value;
+      const tk = +document.getElementById('sTicket').value;
+
+      document.getElementById('vVisitas').textContent = v;
+      document.getElementById('vTasa').textContent = `${t} %`;
+      document.getElementById('vCierre').textContent = `${c} de 10`;
+      document.getElementById('vTicket').textContent = `${tk} €`;
+
+      const contactos = Math.max(1, Math.round(v * (t / 100)));
+      const clientes = Math.max(1, Math.round(contactos * (c / 10)));
+      const fact = clientes * tk;
+
+      document.getElementById('rContactos').textContent = contactos;
+      document.getElementById('rClientes').textContent = clientes;
+      document.getElementById('rFact').textContent = `${fact.toLocaleString('es-ES')} €`;
+    }
+    calcFunnel();
+
+    function sendAuditWA(e) {
+      e.preventDefault();
+      const nec = document.getElementById('fNecesidad').value;
+      const nom = document.getElementById('fNombre').value;
+      const neg = document.getElementById('fNegocio').value;
+      const bar = document.getElementById('fBarrio').value || 'Barcelona';
+      const web = document.getElementById('fWeb').value || 'No tengo web aún';
+      const msg = `Hola Joaquín, soy ${nom} de "${neg}" (${bar}). Necesito: ${nec}. Web actual: ${web}`;
+      window.open(`https://wa.me/34654205129?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
     const map = new maplibregl.Map({
       container: 'publicMap',
       style: 'https://tiles.openfreemap.org/styles/positron',
-      center: [2.155, 41.380],
-      zoom: 13.4,
-      pitch: 42,
-      bearing: -10
+      center: [2.155, 41.380], zoom: 13.4, pitch: 42, bearing: -10
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
-
     map.on('load', async () => {
       try {
         const res = await fetch('leads_barcelona.json');
         const leads = await res.json();
         document.getElementById('mappedCount').textContent = `${leads.length} negocios mapeados en Barcelona`;
-        leads.slice(0, 160).forEach(l => {
+        leads.slice(0, 180).forEach(l => {
           if (typeof l.lon !== 'number' || typeof l.lat !== 'number') return;
           const el = document.createElement('div');
-          const c = l.prioridad === 'ALTA' ? '#0284C7' : '#10B981';
-          el.style.cssText = `width:8px;height:8px;border-radius:50%;background:${c};border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.25);`;
+          const col = l.prioridad === 'ALTA' ? '#C85A32' : '#0E7C5B';
+          el.style.cssText = `width:8px;height:8px;border-radius:50%;background:${col};border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.25);`;
           el.title = `${l.nombre} (${l.barrio || 'Barcelona'})`;
           new maplibregl.Marker({ element: el }).setLngLat([l.lon, l.lat]).addTo(map);
         });
-      } catch (e) {
-        // Si falla la carga, mantiene el mapa centrado en Barcelona
-      }
+      } catch (e) {}
     });
   </script>
 </body>
