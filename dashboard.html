@@ -183,7 +183,8 @@
             </select>
             <select id="fTel" onchange="applyFilters()">
               <option value="">Todos</option>
-              <option value="con_tel">Con teléfono</option>
+              <option value="solo_movil">Solo móviles (6xx / 7xx)</option>
+              <option value="con_tel">Cualquier teléfono</option>
             </select>
           </div>
           <div id="barriosBar" class="barrios-strip"></div>
@@ -191,7 +192,10 @@
 
         <div class="micro-bar">
           <span id="microCount" class="tabular">Cargando...</span>
-          <button class="btn-outline" onclick="exportCampaign()" style="padding:4px 9px;font-size:11px">📤 Exportar Cola WA/Email</button>
+          <div style="display:flex;gap:6px">
+            <button class="btn-outline" onclick="openFollowups()" style="padding:4px 9px;font-size:11px">🔔 Seguimientos</button>
+            <button class="btn-outline" onclick="exportCampaign()" style="padding:4px 9px;font-size:11px">📤 Exportar Cola WA/Email</button>
+          </div>
         </div>
 
         <div id="leadList" class="feed-list"></div>
@@ -293,6 +297,8 @@
               <div><label>Teléfono / WhatsApp *</label><input name="telefono" id="mTel" required placeholder="934431769" /></div>
               <div><label>Dirección</label><input name="direccion" id="mDir" placeholder="Carrer de Radas 10, Barcelona" /></div>
               <div><label>Web actual (si tiene)</label><input name="web" id="mWeb" placeholder="https://..." /></div>
+              <div class="full"><label>Enlace Google Maps / Reseñas (para QR y botón)</label><input name="google_maps_url" id="mMapsUrl" placeholder="https://g.page/r/... o enlace de Maps" /></div>
+              <div class="full"><label>Reseñas de Google (opcional — 1 por línea: Autor | Comentario)</label><textarea name="reviews" id="mReviews" rows="3" placeholder="María G. | Atención muy rápida y precio claro.&#10;Carlos R. | Muy recomendables en el barrio."></textarea></div>
               <div class="full" style="display:flex;align-items:center;gap:10px">
                 <input type="checkbox" id="useAutoColor" checked onchange="toggleManualColor()" style="width:auto" />
                 <label for="useAutoColor" style="margin:0;cursor:pointer">Usar paleta y servicios reales del sector (Recomendado)</label>
@@ -421,6 +427,12 @@
       }
     }
 
+    function isMobilePhone(tel) {
+      let d = (tel || '').replace(/\D+/g, '');
+      if (d.startsWith('34')) d = d.slice(2);
+      return d.startsWith('6') || d.startsWith('7');
+    }
+
     function getFilteredLeads() {
       const q = document.getElementById('fSearch').value.toLowerCase();
       const ofe = document.getElementById('fOferta').value;
@@ -430,6 +442,7 @@
         if (q && !(l.nombre + ' ' + l.direccion + ' ' + l.categoria + ' ' + (l.barrio || '')).toLowerCase().includes(q)) return false;
         if (ofe && !(l.oferta_recomendada || '').includes(ofe)) return false;
         if (tel === 'con_tel' && !l.telefono) return false;
+        if (tel === 'solo_movil' && !isMobilePhone(l.telefono)) return false;
         return true;
       });
     }
@@ -469,10 +482,32 @@
     }
 
     function buildPitch(l) {
+      if (l.estado_comercial === 'Contactado' || l.estado_comercial === 'Demo enviada') {
+        return `Hola de nuevo, soy Joaquín de Impulso Local BCN. Os escribí hace unos días por ${l.nombre}. ¿Pudisteis ver la propuesta? Si queréis os mando la vista previa lista sin compromiso.`;
+      }
       const g = l.estado_web === 'SIN_WEB' ? 'no tenéis página web'
         : (l.estado_web.startsWith('WEB_ERROR') || l.estado_web === 'WEB_CAIDA') ? 'vuestra web actual da error al abrirla'
         : 'se puede aprovechar mucho mejor vuestra ficha en Google';
       return `Hola, ¿qué tal? Soy Joaquín, diseñador web aquí en Sants (Impulso Local BCN). Estaba mirando negocios de ${l.barrio || 'Barcelona'} en Google Maps y vi ${l.nombre}, pero noté que ${g}. Como trabajo con locales del barrio, os puedo armar un borrador visual de cómo quedaría vuestra página con botón directo a WhatsApp (y si no tenéis logo, os diseño uno sin coste adicional). Si os gusta la idea, me decís sin compromiso. ¡Un saludo!`;
+    }
+
+    async function launchWhatsApp(waLink) {
+      window.open(waLink, '_blank');
+      if (SELECTED_LEAD && (SELECTED_LEAD.estado_comercial || 'Pendiente') === 'Pendiente') {
+        document.getElementById('dStatus').value = 'Contactado';
+        await changeSelectedStatus('Contactado');
+      }
+    }
+
+    async function openFollowups() {
+      const res = await fetch('/api/followups', { method: 'POST' });
+      const data = await res.json();
+      if (data.count > 0) {
+        showToast(`${data.count} seguimientos listos.`);
+        window.open(data.url, '_blank');
+      } else {
+        showToast('No hay seguimientos pendientes (≥ 3 días) hoy.');
+      }
     }
 
     function focusLead(l) {
@@ -496,9 +531,10 @@
       document.getElementById('dActions').innerHTML = `
         <a class="btn btn-outline" href="${l.google_maps_url}" target="_blank">🗺️ Maps</a>
         <button class="btn-outline" onclick='copyPitch(SELECTED_LEAD)'>📋 Guion</button>
-        ${waLink ? `<a class="btn btn-mint" href="${waLink}" target="_blank">💬 WhatsApp</a>` : ''}
+        ${waLink ? `<button class="btn-mint" onclick='launchWhatsApp(${JSON.stringify(waLink)})'>💬 WhatsApp</button>` : ''}
         ${mailLink ? `<a class="btn btn-outline" href="${mailLink}">✉️ Correo</a>` : ''}
         <button class="btn-blue" onclick='prefillDemo(SELECTED_LEAD)'>⚡ Crear Demo</button>
+        <a class="btn btn-outline" href="/cartel_qr.html?biz=${encodeURIComponent(l.nombre || '')}&url=${encodeURIComponent(l.google_maps_url || '')}" target="_blank">🏷️ Cartel QR</a>
       `;
       document.getElementById('detailDrawer').classList.add('open');
     }
@@ -536,6 +572,8 @@
       document.getElementById('mTel').value = lead.telefono || '';
       document.getElementById('mDir').value = lead.direccion || 'Barcelona';
       document.getElementById('mWeb').value = lead.web || '';
+      document.getElementById('mMapsUrl').value = lead.google_maps_url || '';
+      document.getElementById('mReviews').value = '';
       updateThemePreview();
       closeDrawer();
       switchView('demos', document.querySelectorAll('.nav-tab')[2]);
