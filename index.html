@@ -12,16 +12,13 @@
   <style>
     :root {
       --bg: #FAF7F2;
-      --sand: #F2ECE1;
+      --sand: #F3EDE3;
       --white: #FFFFFF;
       --border: #E2D9CB;
       --indigo: #1E3A5F;
       --terracotta: #C85A32;
-      --emerald: #0E7C5B;
-      --mint: #D1FAE5;
-      --sky: #DCEEFB;
-      --text: #1A1D23;
-      --muted: #525866;
+      --text: #1E3A5F;
+      --muted: #556275;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
     html { scroll-behavior: smooth; }
@@ -60,7 +57,7 @@
       border: 0; cursor: pointer; transition: transform 0.15s ease;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--emerald); color: #FFFFFF; }
+    .btn-primary { background: var(--terracotta); color: #FFFFFF; }
     .btn-indigo { background: var(--indigo); color: #FFFFFF; }
     .btn-outline { background: var(--white); color: var(--indigo); border: 1px solid var(--border); }
 
@@ -151,7 +148,7 @@
   <div class="wrap">
     <div class="hero">
       <div>
-        <span class="pill" style="background:var(--sky);color:var(--indigo)">📍 Joaquín · Sants-Montjuïc, Barcelona</span>
+        <span class="pill" style="background:var(--sand);color:var(--terracotta)">📍 Joaquín · Sants-Montjuïc, Barcelona</span>
         <h1>Más clientes de tu barrio desde Google, sin perder ni un contacto.</h1>
         <p class="lead">Estudio de diseño web y visibilidad local en Barcelona. Preparamos tu mini-web enfocada a ventas, optimizamos tu Google Maps y, <strong>si no tienes logo, te diseñamos uno sin coste adicional</strong>.</p>
         <div class="cta-row">
@@ -166,7 +163,7 @@
       </div>
 
       <div class="hero-card">
-        <span class="pill" style="background:var(--mint);color:var(--emerald);margin-bottom:12px">Enfoque 100% práctico</span>
+        <span class="pill" style="background:var(--indigo);color:#fff;margin-bottom:12px">Enfoque 100% práctico</span>
         <h3 style="margin-bottom:14px">Qué incluye tu propuesta</h3>
         <ul class="check-list">
           <li><strong>🌐 Mini-Web enfocada a venta:</strong> Clara, rápida en móvil y con botón directo a tu WhatsApp.</li>
@@ -222,7 +219,7 @@
           <div class="calc-results">
             <div class="calc-kpi"><div class="v tabular" id="rContactos">15</div><div class="l">Consultas/mes</div></div>
             <div class="calc-kpi"><div class="v tabular" id="rClientes">5</div><div class="l">Clientes nuevos</div></div>
-            <div class="calc-kpi" style="background:var(--mint)"><div class="v tabular" id="rFact" style="color:var(--emerald)">600 €</div><div class="l">Ingresos extra/mes</div></div>
+            <div class="calc-kpi" style="background:var(--indigo);color:#fff"><div class="v tabular" id="rFact" style="color:#fff">600 €</div><div class="l" style="color:#FAF7F2">Ingresos extra/mes</div></div>
           </div>
         </div>
 
@@ -232,7 +229,7 @@
               <strong id="mappedCount" style="font-size:15px">402 negocios mapeados en Barcelona</strong>
               <div style="font-size:12px;color:var(--muted)">Economía circular: primero el comercio de tu calle</div>
             </div>
-            <span class="pill" style="background:var(--sky);color:var(--indigo)">Mapa en vivo</span>
+            <span class="pill" style="background:var(--sand);color:var(--terracotta)">Mapa en vivo</span>
           </div>
           <div id="publicMap"></div>
         </div>
@@ -290,8 +287,8 @@
           <div>
             <span class="pill" style="background:rgba(255,255,255,0.14);color:#fff;margin-bottom:12px">Primer paso · Sin compromiso</span>
             <h2>Pide tu revisión y borrador gratis</h2>
-            <p style="color:#DCEEFB;margin-bottom:18px">Rellena estos datos y se abrirá tu WhatsApp con el mensaje listo para hablar directamente conmigo (Joaquín, en Sants). Esta web no almacena tus datos.</p>
-            <div style="font-size:14px;color:#D1FAE5;font-weight:600">✓ Respuesta en el día · ✓ Logo incluido si no tienes</div>
+            <p style="color:#FAF7F2;opacity:0.88;margin-bottom:18px">Rellena estos datos y se abrirá tu WhatsApp con el mensaje listo para hablar directamente conmigo (Joaquín, en Sants). Esta web no almacena tus datos.</p>
+            <div style="font-size:14px;color:#FAF7F2;font-weight:600">✓ Respuesta en el día · ✓ Logo incluido si no tienes</div>
           </div>
           <form class="card" style="color:var(--text)" onsubmit="sendAuditWA(event)">
             <div class="form-grid">
@@ -340,9 +337,50 @@
     </section>
   </div>
 
-  <footer>© 2026 Impulso Local BCN · Joaquín · Sants, Barcelona · WhatsApp: +34 654 205 129</footer>
+  <footer>
+    © 2026 Impulso Local BCN · Joaquín · Sants, Barcelona · WhatsApp: +34 654 205 129 ·
+    <button onclick="openCookieBanner()" style="background:none;border:0;color:var(--indigo);font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px">Configurar cookies</button>
+  </footer>
+
+  <!-- Cookie Consent Banner (GDPR + Google Analytics 4) -->
+  <div id="cookieBanner" style="position:fixed;bottom:18px;right:18px;max-width:340px;z-index:80;background:#FFFFFF;border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 16px 38px rgba(30,58,95,0.18);display:none">
+    <strong style="font-size:14px;color:var(--indigo)">¿Podemos medir tu visita?</strong>
+    <p style="font-size:12px;color:var(--muted);margin:6px 0 12px">Usamos Google Analytics de forma anónima para mejorar la web. Puedes aceptar o rechazar.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button onclick="setConsent(false)" class="btn btn-outline" style="padding:8px 14px;font-size:12px">Rechazar</button>
+      <button onclick="setConsent(true)" class="btn btn-primary" style="padding:8px 14px;font-size:12px">Aceptar</button>
+    </div>
+  </div>
 
   <script>
+    // Sustituye G-XXXXXXXXXX por tu ID real de Google Analytics 4 cuando crees tu propiedad en analytics.google.com
+    const GA_ID = 'G-XXXXXXXXXX';
+
+    function loadGA() {
+      if (!GA_ID || GA_ID === 'G-XXXXXXXXXX' || window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', GA_ID, { anonymize_ip: true });
+    }
+
+    function openCookieBanner() { document.getElementById('cookieBanner').style.display = 'block'; }
+    function setConsent(accepted) {
+      localStorage.setItem('ilb_cookie_consent', accepted ? 'accepted' : 'rejected');
+      document.getElementById('cookieBanner').style.display = 'none';
+      if (accepted) loadGA();
+    }
+    (function initConsent() {
+      const c = localStorage.getItem('ilb_cookie_consent');
+      if (!c) openCookieBanner();
+      else if (c === 'accepted') loadGA();
+    })();
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
       const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
@@ -395,7 +433,7 @@
         leads.slice(0, 180).forEach(l => {
           if (typeof l.lon !== 'number' || typeof l.lat !== 'number') return;
           const el = document.createElement('div');
-          const col = l.prioridad === 'ALTA' ? '#C85A32' : '#0E7C5B';
+          const col = l.prioridad === 'ALTA' ? '#C85A32' : '#1E3A5F';
           el.style.cssText = `width:8px;height:8px;border-radius:50%;background:${col};border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.25);`;
           el.title = `${l.nombre} (${l.barrio || 'Barcelona'})`;
           new maplibregl.Marker({ element: el }).setLngLat([l.lon, l.lat]).addTo(map);
