@@ -172,132 +172,132 @@ Lista generada automáticamente. Prioriza los que tienen **dirección exacta** p
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Expo BigMat vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 18. Ferreteria Armengol & Vilumara (Reformas / Oficios / Hogar)
+## 18. Ferreteria Adam (Reformas / Oficios / Hogar)
+- **Dirección:** Hospital 73, Barcelona
+- **Teléfono:** No listado en OSM (ver en Google Maps)
+- **Web actual:** Ninguna (`SIN_WEB`)
+- **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreteria+Adam+Hospital+73%2C+Barcelona
+- **Auditoría visual:** `auditorias/18-ferreteria-adam.html`
+
+> **Guion WhatsApp / Puerta fría:**
+> Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferreteria Adam vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
+
+## 19. Ferreteria Armengol & Vilumara (Reformas / Oficios / Hogar)
 - **Dirección:** Revisar en Maps
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreteria+Armengol+%26+Vilumara+Barcelona
-- **Auditoría visual:** `auditorias/18-ferreteria-armengol-vilumara.html`
+- **Auditoría visual:** `auditorias/19-ferreteria-armengol-vilumara.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferreteria Armengol & Vilumara vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 19. Ferreteria Bruc (Reformas / Oficios / Hogar)
+## 20. Ferreteria Bruc (Reformas / Oficios / Hogar)
 - **Dirección:** Bruc 115, Barcelona
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreteria+Bruc+Bruc+115%2C+Barcelona
-- **Auditoría visual:** `auditorias/19-ferreteria-bruc.html`
+- **Auditoría visual:** `auditorias/20-ferreteria-bruc.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferreteria Bruc vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 20. Ferreteria Diagonal (Reformas / Oficios / Hogar)
+## 21. Ferreteria Diagonal (Reformas / Oficios / Hogar)
 - **Dirección:** Carrer del Rosselló 290, 08009 Barcelona
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreteria+Diagonal+Carrer+del+Rossell%C3%B3+290%2C+08009+Barcelona
-- **Auditoría visual:** `auditorias/20-ferreteria-diagonal.html`
+- **Auditoría visual:** `auditorias/21-ferreteria-diagonal.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferreteria Diagonal vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 21. Ferreteria Farran (Reformas / Oficios / Hogar)
+## 22. Ferreteria Farran (Reformas / Oficios / Hogar)
 - **Dirección:** Revisar en Maps
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreteria+Farran+Barcelona
-- **Auditoría visual:** `auditorias/21-ferreteria-farran.html`
+- **Auditoría visual:** `auditorias/22-ferreteria-farran.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferreteria Farran vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 22. Ferreteria Llanza (Reformas / Oficios / Hogar)
+## 23. Ferreteria Llanza (Reformas / Oficios / Hogar)
 - **Dirección:** Revisar en Maps
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreteria+Llanza+Barcelona
-- **Auditoría visual:** `auditorias/22-ferreteria-llanza.html`
+- **Auditoría visual:** `auditorias/23-ferreteria-llanza.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferreteria Llanza vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 23. Ferreteria Sant Antoni (Reformas / Oficios / Hogar)
+## 24. Ferreteria Sant Antoni (Reformas / Oficios / Hogar)
 - **Dirección:** Ronda de Sant Antoni 24, Barcelona
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreteria+Sant+Antoni+Ronda+de+Sant+Antoni+24%2C+Barcelona
-- **Auditoría visual:** `auditorias/23-ferreteria-sant-antoni.html`
+- **Auditoría visual:** `auditorias/24-ferreteria-sant-antoni.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferreteria Sant Antoni vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 24. Ferreteria Valls (Reformas / Oficios / Hogar)
+## 25. Ferreteria Valls (Reformas / Oficios / Hogar)
 - **Dirección:** Revisar en Maps
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreteria+Valls+Barcelona
-- **Auditoría visual:** `auditorias/24-ferreteria-valls.html`
+- **Auditoría visual:** `auditorias/25-ferreteria-valls.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferreteria Valls vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 25. Ferretería Enric Granados (Reformas / Oficios / Hogar)
+## 26. Ferretería Enric Granados (Reformas / Oficios / Hogar)
 - **Dirección:** Revisar en Maps
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreter%C3%ADa+Enric+Granados+Barcelona
-- **Auditoría visual:** `auditorias/25-ferreter-a-enric-granados.html`
+- **Auditoría visual:** `auditorias/26-ferreter-a-enric-granados.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferretería Enric Granados vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 26. Ferretería Provenza (Reformas / Oficios / Hogar)
+## 27. Ferretería Provenza (Reformas / Oficios / Hogar)
 - **Dirección:** Revisar en Maps
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreter%C3%ADa+Provenza+Barcelona
-- **Auditoría visual:** `auditorias/26-ferreter-a-provenza.html`
+- **Auditoría visual:** `auditorias/27-ferreter-a-provenza.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferretería Provenza vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 27. Ferretería Sant Antoni (Reformas / Oficios / Hogar)
+## 28. Ferretería Sant Antoni (Reformas / Oficios / Hogar)
 - **Dirección:** Revisar en Maps
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreter%C3%ADa+Sant+Antoni+Barcelona
-- **Auditoría visual:** `auditorias/27-ferreter-a-sant-antoni.html`
+- **Auditoría visual:** `auditorias/28-ferreter-a-sant-antoni.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferretería Sant Antoni vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 28. Ferretería Yuste (Reformas / Oficios / Hogar)
+## 29. Ferretería Yuste (Reformas / Oficios / Hogar)
 - **Dirección:** Carrer de Sardenya 163-167, 08013 Barcelona
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ferreter%C3%ADa+Yuste+Carrer+de+Sardenya+163-167%2C+08013+Barcelona
-- **Auditoría visual:** `auditorias/28-ferreter-a-yuste.html`
+- **Auditoría visual:** `auditorias/29-ferreter-a-yuste.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ferretería Yuste vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 29. Flex (Reformas / Oficios / Hogar)
+## 30. Flex (Reformas / Oficios / Hogar)
 - **Dirección:** Revisar en Maps
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Flex+Barcelona
-- **Auditoría visual:** `auditorias/29-flex.html`
+- **Auditoría visual:** `auditorias/30-flex.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Flex vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
-
-## 30. Francos (Reformas / Oficios / Hogar)
-- **Dirección:** Revisar en Maps
-- **Teléfono:** No listado en OSM (ver en Google Maps)
-- **Web actual:** Ninguna (`SIN_WEB`)
-- **Google Maps:** https://www.google.com/maps/search/?api=1&query=Francos+Barcelona
-- **Auditoría visual:** `auditorias/30-francos.html`
-
-> **Guion WhatsApp / Puerta fría:**
-> Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Francos vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
