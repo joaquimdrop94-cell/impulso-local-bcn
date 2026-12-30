@@ -12,12 +12,22 @@ Lista generada automáticamente. Prioriza los que tienen **dirección exacta** p
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Domestico al intentar entrar en vuestra web aparece caída o da error, y eso hace que clientes del barrio se vayan a la competencia. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
 
-## 2. Ab Muqeet Sofa House (Reformas / Oficios / Hogar)
+## 2. 118 Studio (Reformas / Oficios / Hogar)
+- **Dirección:** Revisar en Maps
+- **Teléfono:** No listado en OSM (ver en Google Maps)
+- **Web actual:** Ninguna (`SIN_WEB`)
+- **Google Maps:** https://www.google.com/maps/search/?api=1&query=118+Studio+Barcelona
+- **Auditoría visual:** `auditorias/02-118-studio.html`
+
+> **Guion WhatsApp / Puerta fría:**
+> Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con 118 Studio vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
+
+## 3. Ab Muqeet Sofa House (Reformas / Oficios / Hogar)
 - **Dirección:** Revisar en Maps
 - **Teléfono:** No listado en OSM (ver en Google Maps)
 - **Web actual:** Ninguna (`SIN_WEB`)
 - **Google Maps:** https://www.google.com/maps/search/?api=1&query=Ab+Muqeet+Sofa+House+Barcelona
-- **Auditoría visual:** `auditorias/02-ab-muqeet-sofa-house.html`
+- **Auditoría visual:** `auditorias/03-ab-muqeet-sofa-house.html`
 
 > **Guion WhatsApp / Puerta fría:**
 > Hola, ¿qué tal? Soy [Tu Nombre], trabajo aquí en la zona de Sants / Barcelona ayudando a negocios locales. Estaba revisando negocios del barrio y con Ab Muqeet Sofa House vi vuestro local en el mapa pero no tenéis página web propia ni enlace directo a WhatsApp. Por 90 € (pago único) os dejo la ficha de Google Maps optimizada, 10 fotos profesionales de vuestros trabajos/local y una mini-web rápida con botón directo a WhatsApp para pedir presupuesto. Si queréis, paso 5 minutos por el local esta semana y os enseño cómo quedaría sin compromiso.
