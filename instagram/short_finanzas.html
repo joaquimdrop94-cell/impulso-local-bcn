@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Impulso Local BCN · Dynamic Multi-Scene Reel</title>
+  <title>Impulso Local BCN · Studio Motion Reel</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
-    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #FAF6F0; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+    html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1E3A5F; }
     canvas { display: block; width: 1080px; height: 1920px; }
   </style>
 </head>
@@ -17,23 +17,43 @@
     const ctx = canvas.getContext('2d');
 
     let CONFIG = {
-      duration: 16,
+      duration: 15,
       words: [],
-      titulo: 'La Paradoja de Google Maps',
-      metrica_antes: 'Ficha sin web',
-      metrica_despues: 'Web + WhatsApp',
-      valor_antes: '0 clics directos',
-      valor_despues: '+40% consultas'
+      titulo: 'Por qué Google Maps te oculta',
+      metrica_antes: 'Ficha incompleta',
+      metrica_despues: 'Perfil optimizado',
+      valor_antes: 'Poca visibilidad',
+      valor_despues: 'Top 3 del barrio'
     };
 
     window.setShortConfig = (cfg) => { CONFIG = cfg; };
-    function easeOut(x) { return 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3); }
 
-    function roundRect(x, y, w, h, r, fill, stroke) {
+    function clamp01(x) { return Math.min(1, Math.max(0, x)); }
+    function easeOutBack(x) {
+      const t = clamp01(x);
+      const c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+    function easeOutCubic(x) { return 1 - Math.pow(1 - clamp01(x), 3); }
+
+    function rr(x, y, w, h, r, fill, stroke, shadow) {
+      ctx.save();
+      if (shadow) {
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
+        ctx.shadowBlur = 48;
+        ctx.shadowOffsetY = 24;
+      }
       ctx.beginPath();
       ctx.roundRect(x, y, w, h, r);
       if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
+      ctx.restore();
+      if (stroke) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
     }
 
     function getActiveChunk(t) {
@@ -47,128 +67,264 @@
       return '';
     }
 
-    window.renderFrame = (t) => {
-      const dur = CONFIG.duration || 16;
-      const p = Math.min(1, t / dur);
+    function drawPhoneFrame(x, y, w, h, scale, rot, drawInner) {
+      ctx.save();
+      ctx.translate(x + w / 2, y + h / 2);
+      ctx.scale(scale, scale);
+      ctx.rotate(rot);
+      ctx.translate(-w / 2, -h / 2);
 
-      // Background
-      ctx.fillStyle = '#FAF6F0';
+      // Side Hardware Buttons (Titanium Pro)
+      ctx.fillStyle = '#64748B';
+      ctx.fillRect(-5, 220, 5, 52);  // Action button
+      ctx.fillRect(-5, 305, 5, 86);  // Vol Up
+      ctx.fillRect(-5, 410, 5, 86);  // Vol Down
+      ctx.fillRect(w, 330, 5, 118);  // Power button
+
+      // Brushed Titanium Outer Frame + Ultra-thin OLED Bezel
+      const bezelGrad = ctx.createLinearGradient(0, 0, w, h);
+      bezelGrad.addColorStop(0, '#94A3B8');
+      bezelGrad.addColorStop(0.5, '#334155');
+      bezelGrad.addColorStop(1, '#64748B');
+      rr(0, 0, w, h, 78, '#090D16', bezelGrad, true);
+      rr(6, 6, w - 12, h - 12, 72, '#05070B', '#1E293B');
+
+      // Screen Clip (Ultra-thin edge-to-edge OLED)
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(12, 12, w - 24, h - 24, 66);
+      ctx.clip();
+
+      // Screen Base
+      ctx.fillStyle = '#FAF7F2';
+      ctx.fillRect(12, 12, w - 24, h - 24);
+
+      drawInner(12, 12, w - 24, h - 24);
+
+      // Compact Pro Dynamic Island + Camera Lens Glint
+      ctx.fillStyle = '#090D16';
+      ctx.beginPath();
+      ctx.roundRect(w / 2 - 64, 28, 128, 30, 15);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(w / 2 + 36, 43, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#1E3A5F';
+      ctx.fill();
+
+      ctx.fillStyle = '#1E3A5F';
+      ctx.font = '700 19px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('09:41', 46, 51);
+      ctx.textAlign = 'right';
+      ctx.fillText('5G  100%', w - 46, 51);
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    window.renderFrame = (t) => {
+      const dur = CONFIG.duration || 15;
+      const p = clamp01(t / dur);
+
+      // 1. Rich Editorial Gradient Background (Deep Indigo -> Slate)
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#162B47');
+      bgGrad.addColorStop(0.55, '#1E3A5F');
+      bgGrad.addColorStop(1, '#122238');
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Top bar
-      roundRect(70, 88, 380, 58, 29, '#FFFFFF', '#E5DDD0');
-      ctx.fillStyle = '#1C1917';
-      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      // Soft glowing ambient orbs
+      const glow1 = ctx.createRadialGradient(850, 300, 20, 850, 300, 480);
+      glow1.addColorStop(0, 'rgba(200, 90, 50, 0.25)');
+      glow1.addColorStop(1, 'rgba(200, 90, 50, 0)');
+      ctx.fillStyle = glow1;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = 'rgba(250, 247, 242, 0.04)';
+      ctx.lineWidth = 1.5;
+      const shift = (t * 20) % 80;
+      for (let gx = 0; gx < W; gx += 80) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = shift; gy < H; gy += 80) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+      // Top Header Tag
+      rr(72, 76, 360, 54, 27, 'rgba(255,255,255,0.1)', 'rgba(255,255,255,0.18)');
+      ctx.fillStyle = '#FAF7F2';
+      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('📍 IMPULSO LOCAL BCN', 98, 126);
+      ctx.fillText('📍 IMPULSO LOCAL BCN', 100, 111);
 
-      // Scene Switcher (Dynamic cuts every ~25% of video!)
-      if (p < 0.28) {
-        // SCENE 1: Google Maps Pin Zoom + Error 404 Shock
-        const z = easeOut(p / 0.28);
-        roundRect(70, 210, 940, 940, 40, '#FFFFFF', '#E5DDD0');
-        // Map grid lines
-        ctx.strokeStyle = '#E5DDD0'; ctx.lineWidth = 2;
-        for (let i = 0; i < 6; i++) {
-          ctx.beginPath(); ctx.moveTo(110 + i * 160, 250); ctx.lineTo(110 + i * 160, 1110); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(110, 280 + i * 150); ctx.lineTo(970, 280 + i * 150); ctx.stroke();
-        }
-        // Pulsing map pin
-        const pinScale = 0.8 + z * 0.35;
-        ctx.save();
-        ctx.translate(540, 560);
-        ctx.scale(pinScale, pinScale);
-        ctx.beginPath(); ctx.arc(0, 0, 75, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(225, 29, 72, 0.16)'; ctx.fill();
-        ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2);
-        ctx.fillStyle = '#E11D48'; ctx.fill();
-        ctx.restore();
+      // Scene Transitions with Spring Physics
+      const pw = 640, ph = 1120;
+      const px = (W - pw) / 2, py = 185;
 
-        roundRect(220, 720, 640, 150, 24, '#FDE6D8', '#FDBA74');
-        ctx.fillStyle = '#9A3412';
-        ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('⚠️ Ficha sin web / Enlace roto', 540, 790);
-        ctx.font = '600 26px Inter, sans-serif';
-        ctx.fillText('El vecino cierra y busca otro local', 540, 838);
+      if (p < 0.30) {
+        // SCENE 1: Realistic Google Maps Search on iPhone
+        const s1 = clamp01(p / 0.30);
+        const pop = easeOutBack(s1 * 3.5);
+        drawPhoneFrame(px, py, pw, ph, 0.92 + 0.06 * pop, -0.02 + 0.02 * s1, (sx, sy, sw, sh) => {
+          // Street Map Canvas
+          ctx.fillStyle = '#EFE9DF';
+          ctx.fillRect(sx, sy, sw, sh);
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 18;
+          for (let i = 0; i < 6; i++) {
+            ctx.beginPath(); ctx.moveTo(sx, sy + 160 + i * 150); ctx.lineTo(sx + sw, sy + 110 + i * 150); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(sx + 100 + i * 120, sy); ctx.lineTo(sx + 60 + i * 120, sy + sh); ctx.stroke();
+          }
+          // Search Bar
+          rr(sx + 28, sy + 88, sw - 56, 74, 37, '#FFFFFF', '#E2D9CB', true);
+          ctx.fillStyle = '#1E3A5F';
+          ctx.font = '600 26px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('🔍  Reformas en Sants, BCN', sx + 58, sy + 134);
 
-      } else if (p < 0.56) {
-        // SCENE 2: 3-Second Friction Timer
-        const s2 = (p - 0.28) / 0.28;
-        const secs = (s2 * 4.8).toFixed(1);
-        roundRect(70, 210, 940, 940, 40, '#1C1917', null);
-        ctx.fillStyle = '#FDE6D8';
-        ctx.font = '700 30px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('PRUEBA DE VELOCIDAD EN MÓVIL', 540, 340);
+          // Map Pins
+          const pins = [[sx + 180, sy + 320, '#10B981'], [sx + 420, sy + 280, '#10B981'], [sx + 310, sy + 450, '#E11D48']];
+          pins.forEach(([mx, my, mc], idx) => {
+            const pulse = idx === 2 ? (1 + 0.18 * Math.sin(t * 9)) : 1;
+            ctx.save(); ctx.translate(mx, my); ctx.scale(pulse, pulse);
+            ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fillStyle = mc; ctx.fill();
+            ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
+            ctx.restore();
+          });
 
-        ctx.fillStyle = '#FAF6F0';
-        ctx.font = '800 180px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`${secs}s`, 540, 620);
+          // Bottom Sheet Listing Card
+          const cardY = sy + 560 - 40 * easeOutCubic(s1 * 2);
+          rr(sx + 24, cardY, sw - 48, 490, 32, '#FFFFFF', '#E2D9CB', true);
+          ctx.fillStyle = '#1E3A5F';
+          ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Tu Negocio en el Barrio', sx + 54, cardY + 72);
+          ctx.fillStyle = '#D97706';
+          ctx.font = '700 24px Inter, sans-serif';
+          ctx.fillText('★★★★☆  4.2 · Sin web vinculada', sx + 54, cardY + 118);
 
-        roundRect(190, 740, 700, 110, 24, 'rgba(255,255,255,0.08)', null);
-        ctx.fillStyle = '#FDBA74';
-        ctx.font = '700 32px Inter, sans-serif';
-        ctx.fillText('Más de 3s esperando = cliente perdido', 540, 808);
+          // Red warning pill
+          rr(sx + 54, cardY + 160, sw - 108, 86, 20, '#FEE2E2', '#FCA5A5');
+          ctx.fillStyle = '#991B1B';
+          ctx.font = '700 26px Inter, sans-serif';
+          ctx.fillText('⚠️  No aparece botón de WhatsApp', sx + 82, cardY + 212);
 
-      } else if (p < 0.84) {
-        // SCENE 3: Live Phone Solution + Rising ROI Curve
-        const s3 = easeOut((p - 0.56) / 0.25);
-        roundRect(70, 210, 940, 940, 40, '#FFFFFF', '#E5DDD0');
-        ctx.fillStyle = '#1C1917';
-        ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Solución en 1 clic: WhatsApp directo', 540, 300);
+          // Competitor #1 comparison
+          rr(sx + 54, cardY + 275, sw - 108, 130, 20, '#FAF7F2', '#E2D9CB');
+          ctx.fillStyle = '#525866';
+          ctx.font = '600 23px Inter, sans-serif';
+          ctx.fillText('El cliente pulsa atrás y elige al', sx + 82, cardY + 328);
+          ctx.fillText('competidor que sí tiene web clara.', sx + 82, cardY + 366);
+        });
 
-        // Phone card mockup
-        roundRect(240, 350, 600, 340, 30, '#FAF6F0', '#E5DDD0');
-        ctx.fillStyle = '#1C1917';
-        ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('Tu Negocio en el Barrio', 540, 435);
-        ctx.fillStyle = '#57534E';
-        ctx.font = '600 24px Inter, sans-serif';
-        ctx.fillText('Logo propio + Servicios + Horarios', 540, 485);
-        roundRect(300, 535, 480, 95, 22, '#A7F3D0', null);
-        ctx.fillStyle = '#064E3B';
-        ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('💬 Pedir presupuesto ahora', 540, 595);
+      } else if (p < 0.62) {
+        // SCENE 2: Speed / Broken Web Friction (with stopwatch)
+        const s2 = clamp01((p - 0.30) / 0.32);
+        const secs = (s2 * 4.7).toFixed(1);
+        drawPhoneFrame(px, py, pw, ph, 0.98, 0.015 * Math.sin(t * 2), (sx, sy, sw, sh) => {
+          ctx.fillStyle = '#111827';
+          ctx.fillRect(sx, sy, sw, sh);
 
-        // Rising bar
-        roundRect(160, 760, 760, 70, 35, '#FAF6F0', '#E5DDD0');
-        roundRect(160, 760, Math.max(60, 760 * s3), 70, 35, '#10B981', null);
-        ctx.fillStyle = '#047857';
-        ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(CONFIG.valor_despues || '+40% consultas', 540, 900);
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '700 24px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('TIEMPO DE CARGA EN MÓVIL', sx + sw / 2, sy + 240);
+
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '800 175px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(`${secs}s`, sx + sw / 2, sy + 440);
+
+          // Stuck loading bar
+          rr(sx + 70, sy + 520, sw - 140, 34, 17, '#1F2937', null);
+          rr(sx + 70, sy + 520, 180 + s2 * 110, 34, 17, '#EF4444', null);
+
+          rr(sx + 56, sy + 640, sw - 112, 230, 28, '#1F2937', '#374151');
+          ctx.fillStyle = '#FCA5A5';
+          ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('El 68% cierra la pestaña', sx + sw / 2, sy + 730);
+          ctx.fillStyle = '#CBD5E1';
+          ctx.font = '500 25px Inter, sans-serif';
+          ctx.fillText('si tarda más de 3s o no ve', sx + sw / 2, sy + 780);
+          ctx.fillText('un botón directo a WhatsApp.', sx + sw / 2, sy + 816);
+        });
 
       } else {
-        // SCENE 4: Clean Solution Offer (no hard selling)
-        roundRect(70, 210, 940, 940, 40, '#BAE6FD', null);
-        ctx.fillStyle = '#0C4A6E';
-        ctx.font = '800 58px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Haz la prueba hoy', 540, 540);
-        ctx.font = '600 34px Inter, sans-serif';
-        ctx.fillText('Te preparamos un borrador visual', 540, 625);
-        ctx.fillText('gratis para tu negocio en Barcelona', 540, 675);
+        // SCENE 3: Solution — Bespoke Mini-Web + Live WhatsApp Notification Pop
+        const s3 = clamp01((p - 0.62) / 0.38);
+        const notifSlide = easeOutBack((s3 - 0.15) * 3.5);
+        drawPhoneFrame(px, py, pw, ph, 1.0, 0, (sx, sy, sw, sh) => {
+          ctx.fillStyle = '#FAF7F2';
+          ctx.fillRect(sx, sy, sw, sh);
+
+          // Clean Header inside Phone
+          rr(sx + 28, sy + 96, sw - 56, 360, 28, '#FFFFFF', '#E2D9CB', true);
+          rr(sx + 58, sy + 128, 190, 40, 20, '#F3EDE3', null);
+          ctx.fillStyle = '#C85A32';
+          ctx.font = '700 18px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('📍 SANTS · BCN', sx + 78, sy + 155);
+
+          ctx.fillStyle = '#1E3A5F';
+          ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Tu Negocio Local', sx + 58, sy + 220);
+          ctx.fillStyle = '#556275';
+          ctx.font = '500 22px Inter, sans-serif';
+          ctx.fillText('Logo propio + Servicios + Maps al 100%', sx + 58, sy + 264);
+
+          // Big Terracotta / Emerald WhatsApp CTA
+          rr(sx + 58, sy + 315, sw - 116, 84, 42, '#0E7C5B', null);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('💬 Pedir presupuesto por WhatsApp', sx + sw / 2, sy + 366);
+
+          // Live Area Chart below
+          rr(sx + 28, sy + 490, sw - 56, 380, 28, '#FFFFFF', '#E2D9CB', true);
+          ctx.fillStyle = '#1E3A5F';
+          ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('Consultas directas al móvil', sx + 58, sy + 546);
+          ctx.fillStyle = '#0E7C5B';
+          ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(CONFIG.valor_despues || 'Top 3 del barrio', sx + 58, sy + 605);
+
+          // Smooth rising line
+          const chartProg = easeOutCubic(s3 * 1.4);
+          const pts = [[sx + 66, sy + 810], [sx + 180, sy + 790], [sx + 290, sy + 745], [sx + 400, sy + 690], [sx + 520, sy + 640]];
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          const maxI = Math.floor(chartProg * (pts.length - 1));
+          for (let i = 1; i <= maxI; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.strokeStyle = '#0E7C5B'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.stroke();
+
+          // Live WhatsApp Push Notification sliding from top
+          if (s3 > 0.15) {
+            const ny = sy + 92 - 140 * (1 - notifSlide);
+            rr(sx + 24, ny, sw - 48, 122, 26, '#1E3A5F', '#334155', true);
+            ctx.fillStyle = '#A7F3D0';
+            ctx.font = '800 20px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('💬 WHATSAPP · AHORA MISMO', sx + 52, ny + 44);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '600 23px Inter, sans-serif';
+            ctx.fillText('"Hola, vi vuestra web, ¿tenéis hora hoy?"', sx + 52, ny + 86);
+          }
+        });
       }
 
-      // Kinetic Subtitles (Safe zone y = 73%)
+      // 4. High-Contrast Kinetic Subtitles (Safe Zone y = 76%)
       const chunk = getActiveChunk(t);
       if (chunk) {
-        ctx.font = '800 56px "Plus Jakarta Sans", sans-serif';
+        ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
-        const mw = Math.min(920, ctx.measureText(chunk).width + 72);
-        roundRect((W - mw) / 2, 1320, mw, 106, 26, '#1C1917', null);
-        ctx.fillStyle = '#FAF6F0';
-        ctx.fillText(chunk, W / 2, 1392);
+        const mw = Math.min(920, ctx.measureText(chunk).width + 76);
+        rr((W - mw) / 2, 1385, mw, 104, 28, '#FAF7F2', '#E2D9CB', true);
+        ctx.fillStyle = '#1E3A5F';
+        ctx.fillText(chunk, W / 2, 1456);
       }
 
-      // Bottom CTA Pill
-      roundRect(130, 1570, 820, 92, 46, '#A7F3D0', null);
-      ctx.fillStyle = '#064E3B';
-      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      // 5. Bottom Solution Callout
+      rr(140, 1560, 800, 88, 44, '#C85A32', null, true);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 29px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('📩 Escríbenos "DEMO" para ver cómo quedaría el tuyo', W / 2, 1627);
+      ctx.fillText('📩 Escríbenos "DEMO" para ver tu borrador gratis', W / 2, 1615);
 
       return canvas.toDataURL('image/jpeg', 0.92);
     };

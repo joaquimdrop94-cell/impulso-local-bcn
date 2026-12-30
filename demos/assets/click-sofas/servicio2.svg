@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <rect width="400" height="220" fill="#FDE6D8"/>
+  <circle cx="200" cy="95" r="46" fill="#D1FAE5"/><path d="M178 96l15 15 30-32" fill="none" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="168" width="368" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="28" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1C1917">Telas Antimanchas y Tapiza</text>
+</svg>

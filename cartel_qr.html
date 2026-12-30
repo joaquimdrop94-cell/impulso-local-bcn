@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generador de Cartel QR Reseñas — Impulso Local BCN</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#2563eb; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .topbar { background:#fff; border-bottom:1px solid var(--border); padding:12px 20px; font-size:14px; display:flex; justify-content:space-between; align-items:center; }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .wrap { max-width:1040px; margin:0 auto; padding:24px 20px 48px; }
+    h1 { font-size:26px; margin:0 0 6px; letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 24px; font-size:15px; }
+    .workspace { display:grid; grid-template-columns:360px 1fr; gap:28px; align-items:start; }
+    @media (max-width:860px) { .workspace { grid-template-columns:1fr; } }
+
+    .panel { background:#fff; border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .field { margin-bottom:14px; }
+    label { display:block; font-size:13px; font-weight:600; margin-bottom:5px; color:#334155; }
+    input[type="text"], input[type="url"] { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; font-family:inherit; }
+    input:focus { outline:2px solid #93c5fd; border-color:var(--accent); }
+    .colors { display:flex; gap:8px; align-items:center; }
+    .swatch { width:28px; height:28px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer; }
+    .btn-print { width:100%; margin-top:8px; padding:12px 16px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-size:15px; font-weight:700; cursor:pointer; }
+    .btn-print:hover { filter:brightness(0.95); }
+    .hint { font-size:12px; color:var(--muted); margin-top:6px; }
+
+    .preview-wrap { display:flex; justify-content:center; }
+    .poster {
+      width:100%; max-width:440px; background:#fff; border-radius:20px;
+      border:1px solid var(--border); box-shadow:0 16px 40px rgba(15,23,42,.08);
+      overflow:hidden; text-align:center;
+    }
+    .poster-head { background:var(--poster-accent,#2563eb); color:#fff; padding:26px 24px 22px; }
+    .poster-biz { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; opacity:.92; margin-bottom:8px; }
+    .poster-title { font-size:26px; font-weight:800; line-height:1.2; margin:0; }
+    .poster-body { padding:26px 28px 30px; }
+    .stars { color:#f59e0b; font-size:28px; letter-spacing:4px; margin-bottom:10px; }
+    .poster-sub { font-size:15px; color:#334155; margin:0 0 20px; }
+    .qr-box {
+      display:inline-flex; padding:14px; background:#fff;
+      border:2px solid #e2e8f0; border-radius:16px; margin-bottom:16px;
+    }
+    .poster-foot { font-size:13px; font-weight:700; color:var(--poster-accent,#2563eb); }
+
+    @media print {
+      body { background:#fff; }
+      .topbar, .lead, h1, .panel { display:none !important; }
+      .wrap { padding:0; margin:0; max-width:none; }
+      .workspace { display:block; }
+      .poster { box-shadow:none; border:2px solid #cbd5e1; margin:20mm auto; max-width:130mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/dashboard.html">← Volver al CRM Impulso Local BCN</a>
+    <span style="color:#64748b;font-weight:600">Extra de valor para clientes</span>
+  </div>
+
+  <div class="wrap">
+    <h1>Generador de Cartel QR para Reseñas de Google</h1>
+    <p class="lead">Genera un cartel listo para imprimir o entregar en PDF como bonus en tus packs de Impulso Local BCN.</p>
+
+    <div class="workspace">
+      <div class="panel">
+        <div class="field">
+          <label for="inBiz">Nombre del negocio</label>
+          <input id="inBiz" type="text" value="Negocio Local BCN" oninput="updatePoster()" />
+        </div>
+        <div class="field">
+          <label for="inUrl">Enlace de reseñas o ficha Google Maps</label>
+          <input id="inUrl" type="url" value="https://g.page/r/tu-negocio/review" oninput="updatePoster()" />
+          <div class="hint">Puedes pegar su enlace de Google Maps o de "Solicitar reseñas".</div>
+        </div>
+        <div class="field">
+          <label for="inTitle">Título del cartel</label>
+          <input id="inTitle" type="text" value="¿Te ha gustado tu visita?" oninput="updatePoster()" />
+        </div>
+        <div class="field">
+          <label for="inSub">Texto de llamada a la acción</label>
+          <input id="inSub" type="text" value="Escanea el código QR y déjanos tu reseña en Google en 10 segundos." oninput="updatePoster()" />
+        </div>
+        <div class="field">
+          <label>Color del cartel</label>
+          <div class="colors">
+            <span class="swatch" style="background:#2563eb" onclick="setAccent('#2563eb')"></span>
+            <span class="swatch" style="background:#059669" onclick="setAccent('#059669')"></span>
+            <span class="swatch" style="background:#111827" onclick="setAccent('#111827')"></span>
+            <span class="swatch" style="background:#b45309" onclick="setAccent('#b45309')"></span>
+            <input id="inColor" type="color" value="#2563eb" oninput="setAccent(this.value)" aria-label="Color personalizado" />
+          </div>
+        </div>
+        <button class="btn-print" onclick="window.print()">🖨️ Imprimir o Guardar en PDF</button>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="poster" id="poster">
+          <div class="poster-head">
+            <div class="poster-biz" id="outBiz">NEGOCIO LOCAL BCN</div>
+            <h2 class="poster-title" id="outTitle">¿Te ha gustado tu visita?</h2>
+          </div>
+          <div class="poster-body">
+            <div class="stars">★★★★★</div>
+            <p class="poster-sub" id="outSub">Escanea el código QR y déjanos tu reseña en Google en 10 segundos.</p>
+            <div class="qr-box">
+              <div id="qrcode"></div>
+            </div>
+            <div class="poster-foot">¡Gracias por apoyar al comercio local!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setAccent(hex) {
+      document.getElementById('poster').style.setProperty('--poster-accent', hex);
+      document.getElementById('inColor').value = hex;
+    }
+    function updatePoster() {
+      const biz = document.getElementById('inBiz').value.trim() || 'TU NEGOCIO';
+      const title = document.getElementById('inTitle').value.trim() || '¿Te ha gustado tu visita?';
+      const sub = document.getElementById('inSub').value.trim() || 'Escanea el QR y déjanos tu reseña.';
+      const url = document.getElementById('inUrl').value.trim() || 'https://google.com';
+
+      document.getElementById('outBiz').textContent = biz;
+      document.getElementById('outTitle').textContent = title;
+      document.getElementById('outSub').textContent = sub;
+
+      const container = document.getElementById('qrcode');
+      container.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(container, {
+          text: url,
+          width: 190,
+          height: 190,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    (function initFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('biz')) document.getElementById('inBiz').value = params.get('biz');
+      if (params.get('url')) document.getElementById('inUrl').value = params.get('url');
+      updatePoster();
+    })();
+  </script>
+</body>
+</html>

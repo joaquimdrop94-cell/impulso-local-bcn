@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Area Urbana · Eixample Esquerra, Barcelona</title>
+  <style>
+    :root { --bg: #FFFFFF; --card: #F8FAFC; --border: #E2E8F0; --accent: #059669; --text: #0F172A; --muted: #475569; --soft: #D1FAE5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* Top Nav */
+    .topbar { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(255,255,255,0.78); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: #16A34A; color: #fff !important; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Split Editorial Hero */
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 52px 0 44px; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; background: var(--soft); color: var(--accent); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; }
+    h1 { font-size: 46px; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 520px; margin-bottom: 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px; transition: transform 0.15s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: #16A34A; color: #FFFFFF; box-shadow: 0 10px 24px rgba(22, 163, 74, 0.25); }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .trust-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .hero-visual { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); background: var(--card); box-shadow: 0 24px 48px rgba(15, 23, 42, 0.1); }
+    .hero-visual img { width: 100%; height: 380px; object-fit: cover; display: block; filter: contrast(1.05) saturate(1.08); }
+    .hero-float { position: absolute; bottom: 16px; left: 16px; right: 16px; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-radius: 14px; padding: 12px 16px; color: #0F172A; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head span { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .sec-head h2 { font-size: 30px; letter-spacing: -0.02em; margin-top: 4px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04); transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-4px); }
+    .media-box { border-radius: 14px; overflow: hidden; margin-bottom: 14px; height: 190px; }
+    .studio-photo { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.06) saturate(1.08) brightness(1.02); transition: transform 0.35s ease; }
+    .card:hover .studio-photo { transform: scale(1.04); }
+    .card h3 { font-size: 18px; margin-bottom: 6px; color: var(--text); }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Steps strip */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px; }
+    .step-num { font-size: 28px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .step h4 { font-size: 16px; margin-bottom: 4px; }
+    .step p { font-size: 13px; color: var(--muted); }
+
+    /* Contact Card & Reviews QR */
+    .contact-box { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 30px; }
+    .reviews-qr-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: stretch; }
+    .review-carousel { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .g-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+    .review-slide { display: none; animation: fadeInRev 0.45s ease; }
+    .review-slide.active { display: block; }
+    .review-stars { color: #F59E0B; font-size: 18px; letter-spacing: 2px; margin-bottom: 10px; }
+    .review-quote { font-size: 17px; line-height: 1.55; color: var(--text); margin-bottom: 14px; font-style: italic; }
+    .review-author { font-size: 13px; font-weight: 700; color: var(--muted); }
+    .carousel-dots { display: flex; gap: 8px; margin-top: 18px; align-items: center; }
+    .c-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--border); border: 0; cursor: pointer; transition: width 0.2s, background 0.2s; }
+    .c-dot.active { width: 24px; background: var(--accent); }
+    .qr-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .qr-frame { background: #fff; padding: 12px; border-radius: 14px; border: 1px solid #e2e8f0; display: inline-flex; }
+    @keyframes fadeInRev { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    footer { padding: 32px 20px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 24px; }
+
+    @media (max-width: 820px) {
+      .hero, .contact-box, .reviews-qr-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div><img src="assets/area-urbana/logo.svg" alt="Logo Area Urbana" style="height:54px;width:auto;max-width:250px;border-radius:12px;object-fit:contain;" /></div>
+      <div class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#contacto">Ubicación</a>
+        <a class="nav-cta" href="https://wa.me/34934160743?text=Hola,%20vengo%20de%20vuestra%20web%20y%20quiero%20pedir%20presupuesto">WhatsApp Directo</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <div>
+        <span class="tag">📍 Eixample Esquerra · Barcelona</span>
+        <h1>Area Urbana</h1>
+        <p class="lead">Calidad de Barrio y Atención Personalizada. Productos seleccionados, asesoramiento cercano y pedidos o consultas directas por WhatsApp.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/34934160743?text=Hola,%20vengo%20de%20vuestra%20web%20y%20quiero%20pedir%20informaci%C3%B3n">💬 Pedir presupuesto por WhatsApp</a>
+          <a class="btn btn-secondary" href="tel:+34934160743">📞 +34 93 4160 743</a>
+        </div>
+        <div class="trust-row">
+          <span>✓ Atención en Eixample Esquerra</span>
+          <span>✓ Presupuesto sin compromiso</span>
+          <span>✓ Trato directo</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="media-box"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Area Urbana" class="studio-photo" /></div>
+        <div class="hero-float">
+          <span>⭐ Calidad garantizada en Eixample Esquerra</span>
+          <span style="color:#16A34A">Respuesta hoy →</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="servicios">
+      <div class="sec-head">
+        <span>Especialidades</span>
+        <h2>Qué hacemos por ti</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="media-box"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Catálogo Seleccionado" class="studio-photo" /></div><h3>Catálogo Seleccionado</h3><p>Productos de confianza elegidos para el día a día en el barrio.</p></div>
+        <div class="card"><div class="media-box"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Asesoramiento Cercano" class="studio-photo" /></div><h3>Asesoramiento Cercano</h3><p>Te ayudamos a elegir exactamente lo que necesitas sin rodeos.</p></div>
+        <div class="card"><div class="media-box"><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Encargos por WhatsApp" class="studio-photo" /></div><h3>Encargos por WhatsApp</h3><p>Consulta stock o reserva tu pedido antes de pasar por tienda.</p></div>
+      </div>
+    </section>
+
+    <section id="proceso">
+      <div class="sec-head">
+        <span>Sin complicaciones</span>
+        <h2>Así de fácil</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><h4>Escríbenos por WhatsApp</h4><p>Cuéntanos qué necesitas o envíanos una foto rápida.</p></div>
+        <div class="step"><div class="step-num">02</div><h4>Presupuesto claro</h4><p>Te respondemos en el día con opciones y precio cerrado.</p></div>
+        <div class="step"><div class="step-num">03</div><h4>Trabajo impecable</h4><p>Servicio rápido, limpio y garantizado en tu barrio.</p></div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="contact-box">
+        <div>
+          <span class="tag">Visítanos o llámanos</span>
+          <h2 style="font-size:28px;margin-bottom:10px">Area Urbana</h2>
+          <p style="color:var(--muted);margin-bottom:8px"><strong>Dirección:</strong> Carrer de Balmes 152, 6º 5ª, Barcelona</p>
+          <p style="color:var(--muted);margin-bottom:8px"><strong>Horario:</strong> Lunes a Viernes 9:00 - 19:00</p>
+          <p style="color:var(--muted)"><strong>Teléfono / WhatsApp:</strong> +34 93 4160 743</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a class="btn btn-primary" style="justify-content:center" href="https://wa.me/34934160743?text=Hola,%20quiero%20pedir%20presupuesto">💬 Abrir WhatsApp ahora</a>
+          <a class="btn btn-secondary" style="justify-content:center" href="tel:+34934160743">📞 Llamar por teléfono</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="resenas">
+      <div class="sec-head">
+        <span>Confianza verificada</span>
+        <h2>Opiniones en Google y Reseñas</h2>
+      </div>
+      <div class="reviews-qr-grid">
+        <div class="review-carousel">
+          <div>
+            <div class="g-badge">
+              <span style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#eff6ff;color:#2563eb;align-items:center;justify-content:center;font-weight:800">G</span>
+              Reseñas en Google · Area Urbana
+            </div>
+            <div class="review-slide active">
+              <div class="review-stars">★★★★★</div>
+              <p class="review-quote">Consulta las valoraciones reales de clientes de Area Urbana directamente en nuestra ficha oficial de Google Maps.</p>
+              <div class="review-author">Opiniones verificadas en Google Maps · Eixample Esquerra</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px">
+            <div class="carousel-dots" id="revDots">
+              
+            </div>
+            <a class="btn btn-secondary" style="padding:10px 16px;font-size:13px" href="https://www.google.com/maps/search/?api=1&amp;query=Area+Urbana+Carrer+de+Balmes+152%2C+6%C2%BA+5%C2%AA%2C+Barcelona" target="_blank" rel="noopener">⭐ Ver / Dejar reseña en Google</a>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div style="font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em">Acceso rápido QR</div>
+          <div class="qr-frame"><div id="miniWebQr"></div></div>
+          <div style="font-size:13px;color:var(--muted);max-width:220px">Escanea con la cámara para ver la ficha o dejar tu reseña en 10 segundos.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>© 2026 Area Urbana · Eixample Esquerra, Barcelona · Propuesta diseñada por Impulso Local BCN</footer>
+
+  <script>
+    (function() {
+      const qrEl = document.getElementById('miniWebQr');
+      if (qrEl && typeof QRCode !== 'undefined') {
+        new QRCode(qrEl, {
+          text: "https://www.google.com/maps/search/?api=1&query=Area+Urbana+Carrer+de+Balmes+152%2C+6%C2%BA+5%C2%AA%2C+Barcelona",
+          width: 132,
+          height: 132,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+      const slides = document.querySelectorAll('.review-slide');
+      const dots = document.querySelectorAll('#revDots .c-dot');
+      let idx = 0;
+      window.showReview = function(n) {
+        if (!slides.length) return;
+        slides.forEach((s, i) => s.classList.toggle('active', i === n));
+        dots.forEach((d, i) => d.classList.toggle('active', i === n));
+        idx = n;
+      };
+      if (slides.length > 1) {
+        setInterval(() => window.showReview((idx + 1) % slides.length), 4500);
+      }
+    })();
+  </script>
+</body>
+</html>

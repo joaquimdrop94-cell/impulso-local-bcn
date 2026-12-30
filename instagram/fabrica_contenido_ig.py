@@ -77,7 +77,7 @@ def build_carousel(item: dict[str, Any], out_dir: Path) -> None:
 
 
 async def _tts_async(text: str, voice_mp3: Path) -> tuple[float, list[dict[str, Any]]]:
-    comm = edge_tts.Communicate(text, "es-ES-AlvaroNeural", rate="+6%", boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, "es-ES-XimenaNeural", rate="+3%", boundary="WordBoundary")
     buf = bytearray()
     words: list[dict[str, Any]] = []
     async for ch in comm.stream():
@@ -101,7 +101,15 @@ async def _tts_async(text: str, voice_mp3: Path) -> tuple[float, list[dict[str, 
 def _make_bed(dur: float, bed_wav: Path) -> None:
     sr = 48000
     n = int(dur * sr)
-    freqs = [220.0, 277.18, 329.63]
+    # Progresión emocional cálida (Em9 -> Cmaj7 -> G -> D/F#) con armónicos suaves
+    chords = [
+        [164.81, 246.94, 293.66, 369.99],
+        [130.81, 196.00, 246.94, 329.63],
+        [196.00, 246.94, 293.66, 392.00],
+        [146.83, 220.00, 293.66, 369.99],
+    ]
+    cue_times = [0.1, dur * 0.30, dur * 0.62, dur * 0.72]
+    seg = max(1.0, dur / len(chords))
     with wave.open(str(bed_wav), "w") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
@@ -109,9 +117,19 @@ def _make_bed(dur: float, bed_wav: Path) -> None:
         raw = bytearray()
         for i in range(n):
             t = i / sr
-            env = min(1.0, t / 0.4) * min(1.0, (dur - t) / 0.5)
-            val = sum(math.sin(2 * math.pi * f * t) for f in freqs) / len(freqs)
-            raw.extend(struct.pack("<h", int(max(-1.0, min(1.0, val * env * 0.12)) * 32767)))
+            c_idx = min(len(chords) - 1, int(t / seg))
+            local_t = t - c_idx * seg
+            chord_env = min(1.0, local_t / 0.35) * min(1.0, (seg - local_t) / 0.35 + 0.35)
+            master_env = min(1.0, t / 0.5) * min(1.0, (dur - t) / 0.6)
+            pad = sum(math.sin(2 * math.pi * f * t) + 0.25 * math.sin(4 * math.pi * f * t) for f in chords[c_idx]) / (len(chords[c_idx]) * 1.25)
+            pulse = 0.85 + 0.15 * math.sin(2 * math.pi * 1.5 * t)
+            sfx = 0.0
+            for ct in cue_times:
+                dt = t - ct
+                if 0.0 <= dt <= 0.18:
+                    sfx += math.sin(2 * math.pi * (880 + 440 * (dt / 0.18)) * dt) * math.exp(-dt * 24) * 0.38
+            val = pad * chord_env * master_env * pulse * 0.18 + sfx
+            raw.extend(struct.pack("<h", int(max(-1.0, min(1.0, val)) * 32767)))
         wf.writeframes(bytes(raw))
 
 

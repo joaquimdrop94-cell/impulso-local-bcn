@@ -384,6 +384,19 @@ def render_demo_html(payload: dict[str, Any]) -> str:
     tel_display = html.escape(payload.get("telefono") or "Pendiente de teléfono")
     direccion = html.escape(payload.get("direccion") or "Barcelona")
     horario = html.escape(payload.get("horario") or "Lunes a Viernes 9:00 - 19:00")
+    maps_url = (payload.get("google_maps_url") or "").strip() or f"https://www.google.com/maps/search/?api=1&query={re.sub(r'\\s+', '+', nombre_raw + ' ' + payload.get('barrio', 'Barcelona'))}"
+
+    raw_reviews = (payload.get("reviews") or "").strip()
+    parsed_reviews: list[dict[str, str]] = []
+    for line in raw_reviews.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if "|" in line:
+            author, text = line.split("|", 1)
+            parsed_reviews.append({"author": author.strip() or "Cliente local", "text": text.strip()})
+        else:
+            parsed_reviews.append({"author": "Cliente verificado", "text": line})
 
     raw_color = (payload.get("color") or "").strip()
     if raw_color and not re.match(r"^#[0-9a-fA-F]{6}$", raw_color):
@@ -508,16 +521,31 @@ def render_demo_html(payload: dict[str, Any]) -> str:
     .step h4 {{ font-size: 16px; margin-bottom: 4px; }}
     .step p {{ font-size: 13px; color: var(--muted); }}
 
-    /* Contact Card */
+    /* Contact Card & Reviews QR */
     .contact-box {{ display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 30px; }}
+    .reviews-qr-grid {{ display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: stretch; }}
+    .review-carousel {{ background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }}
+    .g-badge {{ display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 14px; }}
+    .review-slide {{ display: none; animation: fadeInRev 0.45s ease; }}
+    .review-slide.active {{ display: block; }}
+    .review-stars {{ color: #F59E0B; font-size: 18px; letter-spacing: 2px; margin-bottom: 10px; }}
+    .review-quote {{ font-size: 17px; line-height: 1.55; color: var(--text); margin-bottom: 14px; font-style: italic; }}
+    .review-author {{ font-size: 13px; font-weight: 700; color: var(--muted); }}
+    .carousel-dots {{ display: flex; gap: 8px; margin-top: 18px; align-items: center; }}
+    .c-dot {{ width: 9px; height: 9px; border-radius: 999px; background: var(--border); border: 0; cursor: pointer; transition: width 0.2s, background 0.2s; }}
+    .c-dot.active {{ width: 24px; background: var(--accent); }}
+    .qr-card {{ background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }}
+    .qr-frame {{ background: #fff; padding: 12px; border-radius: 14px; border: 1px solid #e2e8f0; display: inline-flex; }}
+    @keyframes fadeInRev {{ from {{ opacity: 0; transform: translateY(4px); }} to {{ opacity: 1; transform: translateY(0); }} }}
     footer {{ padding: 32px 20px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 24px; }}
 
     @media (max-width: 820px) {{
-      .hero, .contact-box {{ grid-template-columns: 1fr; }}
+      .hero, .contact-box, .reviews-qr-grid {{ grid-template-columns: 1fr; }}
       h1 {{ font-size: 34px; }}
       .nav-links a:not(.nav-cta) {{ display: none; }}
     }}
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
   <nav class="topbar">
@@ -596,9 +624,78 @@ def render_demo_html(payload: dict[str, Any]) -> str:
         </div>
       </div>
     </section>
+
+    <section id="resenas">
+      <div class="sec-head">
+        <span>Confianza verificada</span>
+        <h2>Opiniones en Google y Reseñas</h2>
+      </div>
+      <div class="reviews-qr-grid">
+        <div class="review-carousel">
+          <div>
+            <div class="g-badge">
+              <span style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#eff6ff;color:#2563eb;align-items:center;justify-content:center;font-weight:800">G</span>
+              Reseñas en Google · {nombre}
+            </div>
+            {"".join(
+                f'''<div class="review-slide {'active' if i == 0 else ''}">
+                  <div class="review-stars">★★★★★</div>
+                  <p class="review-quote">“{html.escape(r['text'])}”</p>
+                  <div class="review-author">— {html.escape(r['author'])} · Reseña en Google</div>
+                </div>'''
+                for i, r in enumerate(parsed_reviews)
+            ) if parsed_reviews else f'''<div class="review-slide active">
+              <div class="review-stars">★★★★★</div>
+              <p class="review-quote">Consulta las valoraciones reales de clientes de {nombre} directamente en nuestra ficha oficial de Google Maps.</p>
+              <div class="review-author">Opiniones verificadas en Google Maps · {barrio}</div>
+            </div>'''}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px">
+            <div class="carousel-dots" id="revDots">
+              {"".join(f'<button type="button" class="c-dot {"active" if i == 0 else ""}" onclick="showReview({i})" aria-label="Reseña {i+1}"></button>' for i in range(len(parsed_reviews))) if len(parsed_reviews) > 1 else ""}
+            </div>
+            <a class="btn btn-secondary" style="padding:10px 16px;font-size:13px" href="{html.escape(maps_url)}" target="_blank" rel="noopener">⭐ Ver / Dejar reseña en Google</a>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div style="font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em">Acceso rápido QR</div>
+          <div class="qr-frame"><div id="miniWebQr"></div></div>
+          <div style="font-size:13px;color:var(--muted);max-width:220px">Escanea con la cámara para ver la ficha o dejar tu reseña en 10 segundos.</div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <footer>© 2026 {nombre} · {barrio}, Barcelona · Propuesta diseñada por Impulso Local BCN</footer>
+
+  <script>
+    (function() {{
+      const qrEl = document.getElementById('miniWebQr');
+      if (qrEl && typeof QRCode !== 'undefined') {{
+        new QRCode(qrEl, {{
+          text: {json.dumps(maps_url)},
+          width: 132,
+          height: 132,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        }});
+      }}
+      const slides = document.querySelectorAll('.review-slide');
+      const dots = document.querySelectorAll('#revDots .c-dot');
+      let idx = 0;
+      window.showReview = function(n) {{
+        if (!slides.length) return;
+        slides.forEach((s, i) => s.classList.toggle('active', i === n));
+        dots.forEach((d, i) => d.classList.toggle('active', i === n));
+        idx = n;
+      }};
+      if (slides.length > 1) {{
+        setInterval(() => window.showReview((idx + 1) % slides.length), 4500);
+      }}
+    }})();
+  </script>
 </body>
 </html>
 """
@@ -701,6 +798,14 @@ class AppHandler(BaseHTTPRequestHandler):
             self._send_static_file(BASE_DIR / "identidad_marca.html")
             return
 
+        if path == "/cartel_qr.html":
+            self._send_static_file(BASE_DIR / "cartel_qr.html")
+            return
+
+        if path == "/cola_seguimientos.html":
+            self._send_static_file(BASE_DIR / "cola_seguimientos.html")
+            return
+
         if path.startswith("/demos/"):
             target = (DEMOS_DIR / path[len("/demos/") :]).resolve()
             if DEMOS_DIR.resolve() in target.parents:
@@ -739,7 +844,11 @@ class AppHandler(BaseHTTPRequestHandler):
                         lead.get("nombre", "").strip().lower() == nombre
                         and lead.get("direccion", "").strip().lower() == direccion
                     ):
-                        lead["estado_comercial"] = payload.get("estado_comercial", "Pendiente")
+                        new_status = payload.get("estado_comercial", "Pendiente")
+                        lead["estado_comercial"] = new_status
+                        if new_status in ("Contactado", "Demo enviada"):
+                            lead["fecha_ultimo_contacto"] = datetime.now().strftime("%Y-%m-%d")
+                            lead["num_contactos"] = int(lead.get("num_contactos") or 0) + 1
                         if "notas_seguimiento" in payload:
                             lead["notas_seguimiento"] = payload["notas_seguimiento"]
                         updated = True
@@ -847,6 +956,72 @@ class AppHandler(BaseHTTPRequestHandler):
                     writer.writerows(rows)
 
                 self._send_json({"ok": True, "count": len(rows), "file": out_csv.name})
+                return
+
+            if path == "/api/followups":
+                from urllib.parse import quote
+
+                leads = load_json(LEADS_JSON, [])
+                today = datetime.now().date()
+                due: list[dict[str, Any]] = []
+                for l in leads:
+                    status = l.get("estado_comercial", "Pendiente")
+                    last_str = l.get("fecha_ultimo_contacto", "")
+                    if status not in ("Contactado", "Demo enviada") or not last_str:
+                        continue
+                    try:
+                        days = (today - datetime.strptime(last_str[:10], "%Y-%m-%d").date()).days
+                    except ValueError:
+                        continue
+                    if days < 3:
+                        continue
+                    tel_raw = re.sub(r"\D+", "", l.get("telefono", ""))
+                    wa_num = tel_raw if tel_raw.startswith("34") else (f"34{tel_raw}" if tel_raw else "")
+                    if not wa_num:
+                        continue
+                    touch = 3 if days >= 7 else 2
+                    if touch == 2:
+                        msg = (
+                            f"Hola de nuevo, soy Joaquín de Impulso Local BCN. "
+                            f"Os escribí hace unos días por {l.get('nombre')}. ¿Pudisteis echarle un ojo a la propuesta? "
+                            f"Si queréis os mando la vista previa lista sin compromiso."
+                        )
+                    else:
+                        msg = (
+                            f"Hola, soy Joaquín (Impulso Local BCN). Último mensaje para no molestar: "
+                            f"esta semana estoy cerrando huecos en {l.get('barrio', 'Barcelona')} para {l.get('oferta_recomendada', 'mini-webs')}. "
+                            f"Si os interesa verlo para {l.get('nombre')}, decidme y lo miramos."
+                        )
+                    due.append({
+                        "nombre": l.get("nombre", ""),
+                        "barrio": l.get("barrio", "Barcelona"),
+                        "estado": status,
+                        "dias": days,
+                        "touch": touch,
+                        "wa_link": f"https://wa.me/{wa_num}?text={quote(msg)}",
+                        "msg": msg,
+                    })
+
+                out_html = BASE_DIR / "cola_seguimientos.html"
+                cards = "\n".join(
+                    f"""<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+                      <div>
+                        <div style="font-size:12px;color:#6b7280;font-weight:700;">TOQUE #{d['touch']} · Hace {d['dias']} días · {html.escape(d['barrio'])}</div>
+                        <div style="font-size:17px;font-weight:700;margin:4px 0;">{html.escape(d['nombre'])}</div>
+                        <div style="font-size:13px;color:#374151;">{html.escape(d['msg'])}</div>
+                      </div>
+                      <a href="{html.escape(d['wa_link'])}" target="_blank" style="background:#10b981;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;white-space:nowrap;">💬 Enviar Toque #{d['touch']}</a>
+                    </div>"""
+                    for d in due
+                )
+                page = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Seguimientos — Impulso Local BCN</title></head>
+                <body style="font-family:system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;background:#f9fafb;color:#111827;">
+                  <h1>🔔 Cola de Seguimientos ({len(due)})</h1>
+                  <p style="color:#4b5563;">Leads contactados hace ≥ 3 días sin respuesta cerrada.</p>
+                  {cards or '<p>No hay seguimientos pendientes hoy. ¡Todo al día!</p>'}
+                </body></html>"""
+                out_html.write_text(page, encoding="utf-8")
+                self._send_json({"ok": True, "count": len(due), "url": f"/{out_html.name}"})
                 return
 
             self.send_error(HTTPStatus.NOT_FOUND, "Acción no encontrada")
